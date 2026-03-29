@@ -1,0 +1,76 @@
+# 🚀 Quick Deploy to InfinityFree (Takes 10 Minutes)
+
+## Step 1: Create Account (2 minutes)
+1. Go to: **https://www.infinityfree.com/register/**
+2. Enter email + password
+3. Verify email (check inbox)
+
+## Step 2: Create Hosting (3 minutes)
+1. Login at **https://www.infinityfree.com/**
+2. Click **"Create Account"**
+3. Enter subdomain: `oromialibrary.epizy.com`
+4. Set password
+5. Click **Create**
+
+## Step 3: Get Database Info (2 minutes)
+1. Click **"Control Panel"** for your site
+2. Click **"Databases"**
+3. Click **"Create MySQL Database"**
+4. **WRITE DOWN:**
+   - MySQL Hostname: `sqlXXX.epizy.com` (shown in panel)
+   - Database Name: `epiz_XXXXXXX_ostsc`
+   - Username: `epiz_XXXXXXX`
+   - Password: (the password you set)
+
+## Step 4: Import Database (2 minutes)
+1. Click **"phpMyAdmin"**
+2. Select your database
+3. Click **"Import"**
+4. Choose file: `database.sql` from deployment package
+5. Click **"Go"**
+
+## Step 5: Upload Files (3 minutes)
+1. In Control Panel, click **"Online File Manager"**
+2. Open `htdocs` folder
+3. Click **"Upload"**
+4. Upload ALL files from `OSTSC_Library_Deploy` folder
+
+## Step 6: Configure (1 minute)
+1. In File Manager, open `config/config.php`
+2. Replace with your credentials:
+
+```php
+<?php
+define('SITE_NAME', 'Oromia Science Cafe Library');
+define('SITE_URL', 'https://oromialibrary.epizy.com');
+define('ADMIN_EMAIL', 'admin@ostsc.org.et');
+
+define('DB_HOST', 'sql313.epizy.com');  // YOUR HOST
+define('DB_NAME', 'epiz_12345678_ostsc');  // YOUR DB
+define('DB_USER', 'epiz_12345678');  // YOUR USER
+define('DB_PASS', 'your_password');  // YOUR PASS
+
+define('OROMO_BLACK', '#1a1a1a');
+define('OROMO_RED', '#c41e3a');
+define('OROMO_WHITE', '#ffffff');
+
+date_default_timezone_set('Africa/Addis_Ababa');
+?>
+```
+
+3. Click **Save**
+
+## Done! 🎉
+Visit: **https://oromialibrary.epizy.com/**
+
+Login: `derefilansi@gmail.com` / `SDN@IoT2923`
+
+---
+
+## If Stuck - Send Me This:
+Take a screenshot of:
+1. Your InfinityFree dashboard
+2. Database info page
+3. Any error messages
+
+I'll help you fill it in!

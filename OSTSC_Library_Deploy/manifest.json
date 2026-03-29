@@ -1,0 +1,61 @@
+{
+    "name": "Oromia Science Cafe Library",
+    "short_name": "OSCLibrary",
+    "description": "Digital Library Management System for Oromia Science Cafe Library",
+    "start_url": "/index.php",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#dc2626",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/assets/images/logo.jpg",
+            "sizes": "192x192",
+            "type": "image/jpeg",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/images/logo.jpg",
+            "sizes": "512x512",
+            "type": "image/jpeg",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["education", "books"],
+    "lang": "en",
+    "dir": "ltr",
+    "screenshots": [
+        {
+            "src": "/assets/images/logo.jpg",
+            "sizes": "1280x720",
+            "type": "image/jpeg",
+            "form_factor": "wide",
+            "label": "Library Home Screen"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Search Catalog",
+            "short_name": "Search",
+            "description": "Search library catalog",
+            "url": "/opac.php",
+            "icons": [{ "src": "/assets/images/logo.jpg", "sizes": "96x96" }]
+        },
+        {
+            "name": "Digital Collections",
+            "short_name": "Documents",
+            "description": "Browse digital documents",
+            "url": "/digital-collections.php",
+            "icons": [{ "src": "/assets/images/logo.jpg", "sizes": "96x96" }]
+        },
+        {
+            "name": "Reserve Study Room",
+            "short_name": "Rooms",
+            "description": "Book a study room",
+            "url": "/rooms.php",
+            "icons": [{ "src": "/assets/images/logo.jpg", "sizes": "96x96" }]
+        }
+    ],
+    "related_applications": [],
+    "prefer_related_applications": false
+}

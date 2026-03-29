@@ -1,0 +1,80 @@
+# OSTSC Library Management System - Docker Configuration
+
+# Build: docker build -t ostsc/library:latest .
+# Run: docker-compose up -d
+# Stop: docker-compose down
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ostsc-app
+    ports:
+      - "8080:80"
+    volumes:
+      - app_data:/var/www/html
+    environment:
+      - DB_HOST=ostsc-db
+      - DB_PORT=3306
+      - DB_DATABASE=ostsc_library
+      - DB_USER=ostsc_user
+      - DB_PASSWORD=${DB_PASSWORD:-ostsc_secure_pass_2024}
+    depends_on:
+      ostsc-db:
+        condition: service_healthy
+    networks:
+      - ostsc-network
+    restart: unless-stopped
+
+  ostsc-db:
+    image: mariadb:10.11
+    container_name: ostsc-db
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-root_secure_pass_2024}
+      - MYSQL_DATABASE=ostsc_library
+      - MYSQL_USER=ostsc_user
+      - MYSQL_PASSWORD=${DB_PASSWORD:-ostsc_secure_pass_2024}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./migrations/tier1_enhancements.sql:/docker-entrypoint-initdb.d/02-migrations.sql:ro
+    networks:
+      - ostsc-network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  cron:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ostsc-cron
+    command: ["php", "/var/www/html/cron.php"]
+    volumes:
+      - app_data:/var/www/html
+    environment:
+      - DB_HOST=ostsc-db
+      - DB_PORT=3306
+      - DB_DATABASE=ostsc_library
+      - DB_USER=ostsc_user
+      - DB_PASSWORD=${DB_PASSWORD:-ostsc_secure_pass_2024}
+    depends_on:
+      ostsc-db:
+        condition: service_healthy
+    networks:
+      - ostsc-network
+    restart: unless-stopped
+
+volumes:
+  app_data:
+  db_data:
+
+networks:
+  ostsc-network:
+    driver: bridge

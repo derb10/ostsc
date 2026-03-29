@@ -1,0 +1,526 @@
+/* Mobile Responsiveness - Oromia Science Cafe Library */
+
+/* Extra Small Devices (phones, 320px and up) */
+@media (max-width: 575.98px) {
+    :root {
+        --container-padding: 12px;
+    }
+    
+    .container {
+        padding: 0 12px;
+    }
+    
+    h1 { font-size: 1.75rem !important; }
+    h2 { font-size: 1.5rem !important; }
+    h3 { font-size: 1.25rem !important; }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .btn-lg {
+        padding: 14px 24px;
+        font-size: 1rem;
+    }
+    
+    .navbar {
+        padding: 0 12px;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        transform: translateY(-150%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+    }
+    
+    .nav-links.active {
+        transform: translateY(0);
+    }
+    
+    .nav-links li {
+        width: 100%;
+        margin: 2px 0;
+    }
+    
+    .nav-links a {
+        padding: 14px 20px;
+        border-radius: 10px;
+        width: 100%;
+    }
+    
+    .mobile-menu-btn {
+        display: block !important;
+    }
+    
+    .hero {
+        padding: 100px 12px 50px;
+        min-height: auto;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem !important;
+    }
+    
+    .hero-search {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .hero-search input {
+        width: 100%;
+        padding: 14px;
+    }
+    
+    .hero-search button {
+        width: 100%;
+    }
+    
+    .stats-grid,
+    .features-grid,
+    .rooms-grid,
+    .events-grid,
+    .doc-grid,
+    .catalog-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .admin-card {
+        padding: 15px;
+    }
+    
+    .data-table {
+        font-size: 0.85rem;
+    }
+    
+    .data-table th,
+    .data-table td {
+        padding: 10px 8px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .admin-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .header-actions {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .notification-panel {
+        width: 95%;
+        right: -10px;
+    }
+    
+    .content-grid,
+    .contact-grid,
+    .book-detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .folders-sidebar {
+        position: static;
+        margin-bottom: 20px;
+    }
+    
+    .page-hero {
+        padding: 100px 12px 40px;
+    }
+    
+    .filters-bar {
+        flex-direction: column;
+    }
+    
+    .filters-bar select {
+        width: 100%;
+    }
+    
+    .catalog-card {
+        margin-bottom: 20px;
+    }
+    
+    .doc-card {
+        margin-bottom: 20px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+        padding: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .footer-section {
+        text-align: center;
+    }
+    
+    .footer-section ul {
+        padding: 0;
+    }
+    
+    .footer-logo {
+        justify-content: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .slideshow-container {
+        height: 300px;
+    }
+    
+    .event-card {
+        flex-direction: column;
+    }
+    
+    .event-date {
+        flex-direction: row;
+        gap: 10px;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+    
+    .pagination {
+        flex-wrap: wrap;
+    }
+    
+    .my-reservations .reservation-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .my-reservations .reservation-status {
+        margin-top: 10px;
+    }
+}
+
+/* Small Devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .stats-grid,
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .rooms-grid,
+    .events-grid,
+    .doc-grid,
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .admin-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .form-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .mobile-menu-btn {
+        display: block !important;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        transform: translateY(-150%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+    }
+    
+    .nav-links.active {
+        transform: translateY(0);
+    }
+    
+    .nav-links li {
+        width: 100%;
+    }
+    
+    .nav-links a {
+        display: block;
+        padding: 14px 20px;
+        border-radius: 10px;
+    }
+}
+
+/* Medium Devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .container {
+        padding: 0 20px;
+    }
+    
+    .stats-grid,
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .rooms-grid,
+    .events-grid,
+    .doc-grid,
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .admin-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .content-grid {
+        grid-template-columns: 250px 1fr;
+    }
+    
+    .book-detail-grid {
+        grid-template-columns: 300px 1fr;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .mobile-menu-btn {
+        display: none !important;
+    }
+    
+    .nav-links {
+        position: static;
+        flex-direction: row;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+    }
+    
+    .nav-links li {
+        width: auto;
+    }
+    
+    .nav-links a {
+        padding: 10px 15px;
+    }
+}
+
+/* Large Devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .mobile-menu-btn {
+        display: none !important;
+    }
+    
+    .nav-links {
+        position: static;
+        flex-direction: row;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+    }
+}
+
+/* Touch-specific improvements */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover {
+        transform: none;
+    }
+    
+    .card:hover {
+        transform: none;
+    }
+    
+    .nav-links a:hover {
+        background: transparent;
+        color: var(--primary);
+    }
+    
+    .nav-links a:active {
+        background: var(--primary-light);
+    }
+    
+    .catalog-card:active,
+    .doc-card:active,
+    .feature-card:active {
+        transform: scale(0.98);
+    }
+    
+    .admin-card:hover {
+        transform: none;
+    }
+    
+    .stat-card:hover {
+        transform: none;
+    }
+    
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+    
+    .btn:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: max(0px)) {
+    :root {
+        --safe-area-inset-top: max(0px, env(safe-area-inset-top));
+        --safe-area-inset-right: max(0px, env(safe-area-inset-right));
+        --safe-area-inset-bottom: max(0px, env(safe-area-inset-bottom));
+        --safe-area-inset-left: max(0px, env(safe-area-inset-left));
+    }
+    
+    body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    .header {
+        padding-top: calc(12px + env(safe-area-inset-top));
+    }
+    
+    .bottom-nav,
+    .mobile-nav {
+        padding-bottom: calc(60px + env(safe-area-inset-bottom));
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 80px 24px 30px;
+        min-height: auto;
+    }
+    
+    .slideshow-container {
+        height: 200px;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --primary: #b91c1c;
+        --primary-dark: #7f1d1d;
+        --gray-200: #d1d5db;
+        --gray-400: #6b7280;
+    }
+    
+    .btn {
+        border: 2px solid currentColor;
+    }
+    
+    .badge {
+        border: 1px solid currentColor;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .scroll-animate {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .header,
+    .footer,
+    .navbar,
+    .mobile-menu-btn,
+    .btn,
+    .notification-panel,
+    .admin-sidebar {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    a {
+        text-decoration: underline;
+    }
+    
+    .admin-content {
+        margin: 0;
+        padding: 0;
+    }
+}

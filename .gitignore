@@ -1,0 +1,12 @@
+config/  
+uploads/  
+temp/  
+deploy-package/  
+deployment_package/  
+deploy_temp/  
+"-p/"  
+echo/  
+.env  
+"*.log"  
+.DS_Store  
+node_modules/ 

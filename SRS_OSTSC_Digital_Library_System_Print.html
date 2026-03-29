@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRS - Oromia Science Cafe Library Management System</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm 2.5cm;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #333;
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 0;
+            orphans: 3;
+            widows: 3;
+        }
+        
+        /* Cover Page */
+        .cover-page {
+            text-align: center;
+            padding: 3cm 0;
+            page-break-after: always;
+            min-height: 25cm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .cover-page h1 {
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 0.5cm;
+            color: #1a1a1a;
+        }
+        
+        .cover-page h2 {
+            font-size: 18pt;
+            font-weight: normal;
+            margin-bottom: 2cm;
+            color: #1a1a1a;
+        }
+        
+        .cover-page .logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 2cm;
+            border: 2px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14pt;
+            font-weight: bold;
+        }
+        
+        .cover-page .authority-name {
+            font-size: 16pt;
+            font-weight: bold;
+            margin-bottom: 1cm;
+        }
+        
+        .cover-page .location {
+            font-size: 12pt;
+            color: #666;
+            margin-bottom: 3cm;
+        }
+        
+        .cover-info {
+            text-align: left;
+            margin: 2cm auto;
+            max-width: 15cm;
+        }
+        
+        .cover-info table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .cover-info td {
+            padding: 8px 0;
+            vertical-align: top;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .cover-info td:first-child {
+            font-weight: bold;
+            width: 5cm;
+        }
+        
+        /* Headers */
+        h1 {
+            font-size: 18pt;
+            font-weight: bold;
+            margin: 1.5cm 0 0.5cm;
+            padding-bottom: 0.3cm;
+            border-bottom: 2px solid #1a1a1a;
+            color: #1a1a1a;
+        }
+        
+        h2 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 1cm 0 0.3cm;
+            color: #1a1a1a;
+        }
+        
+        h3 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 0.8cm 0 0.3cm;
+            color: #333;
+        }
+        
+        h4 {
+            font-size: 11pt;
+            font-weight: bold;
+            margin: 0.5cm 0 0.2cm;
+            color: #333;
+        }
+        
+        /* Paragraphs */
+        p {
+            margin: 0.3cm 0;
+            text-align: justify;
+        }
+        
+        /* Lists */
+        ul, ol {
+            margin: 0.3cm 0;
+            padding-left: 0.8cm;
+        }
+        
+        li {
+            margin: 0.2cm 0;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.5cm 0;
+            font-size: 10pt;
+            page-break-inside: avoid;
+        }
+        
+        th, td {
+            border: 1px solid #666;
+            padding: 5px 8px;
+            text-align: left;
+            vertical-align: top;
+            page-break-inside: avoid;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            page-break-after: avoid;
+        }
+        
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+        
+        /* Code blocks */
+        pre, code {
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+            background-color: #f5f5f5;
+        }
+        
+        pre {
+            padding: 0.5cm;
+            border: 1px solid #ddd;
+            overflow-x: auto;
+            page-break-inside: avoid;
+        }
+        
+        /* Sections */
+        .section {
+            margin-bottom: 1cm;
+        }
+        
+        /* Version history table */
+        .version-table td:first-child {
+            width: 1.5cm;
+        }
+        
+        .version-table td:nth-child(2) {
+            width: 3cm;
+        }
+        
+        .version-table td:nth-child(3) {
+            width: 3cm;
+        }
+        
+        /* TOC */
+        .toc {
+            margin: 1cm 0;
+        }
+        
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dotted #ddd;
+        }
+        
+        /* Priority badges */
+        .priority-must {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .priority-should {
+            color: #0066cc;
+        }
+        
+        .priority-may {
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Header and Footer for print */
+        @page {
+            @top {
+                content: "Oromia Science Cafe Library Management System - SRS";
+                font-size: 8pt;
+                color: #666;
+            }
+            @bottom {
+                content: "Page " counter(page) " of " counter(pages) " | OSTA - Confidential";
+                font-size: 8pt;
+                color: #666;
+            }
+            @bottom-right {
+                content: "";
+            }
+        }
+        
+        /* First page without header */
+        @page :first {
+            @top {
+                content: "";
+            }
+        }
+        
+        /* Print-specific */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                font-size: 10pt;
+                line-height: 1.4;
+            }
+            
+            .no-print {
+                display: none;
+            }
+            
+            /* Better page breaks - keep tables together when possible */
+            table {
+                page-break-inside: avoid;
+            }
+            
+            tr {
+                page-break-inside: avoid;
+            }
+            
+            tbody {
+                page-break-inside: avoid;
+            }
+            
+            h1 {
+                page-break-after: avoid;
+            }
+            
+            h2, h3 {
+                page-break-after: avoid;
+            }
+            
+            /* Lists */
+            ul, ol {
+                page-break-inside: avoid;
+            }
+            
+            li {
+                page-break-inside: avoid;
+            }
+            
+            /* Preformatted blocks */
+            pre {
+                page-break-inside: avoid;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+            h1 {
+                page-break-before: always;
+                page-break-after: avoid;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+                margin-top: 0.8cm;
+            }
+            
+            h3, h4 {
+                page-break-after: avoid;
+            }
+            
+            table {
+                page-break-inside: avoid;
+            }
+            
+            tr {
+                page-break-inside: avoid;
+            }
+            
+            /* Avoid breaking rows across pages */
+            tbody {
+                page-break-inside: avoid;
+            }
+            
+            /* Keep lists together */
+            ul, ol {
+                page-break-inside: avoid;
+            }
+            
+            li {
+                page-break-inside: avoid;
+            }
+            
+            /* Preformatted blocks */
+            pre {
+                page-break-inside: avoid;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+        }
+        
+        /* Req ID styles */
+        .req-id {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+        
+        /* Note box */
+        .note {
+            background-color: #fffde7;
+            border-left: 4px solid #f59e0b;
+            padding: 0.3cm 0.5cm;
+            margin: 0.5cm 0;
+            font-size: 10pt;
+        }
+        
+        /* Divider */
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 1cm 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Cover Page -->
+<div class="cover-page">
+    <div class="logo">
+        <span>OSTSC<br>Library<br>Management</span>
+    </div>
+    
+    <h1>SOFTWARE REQUIREMENTS SPECIFICATION (SRS)</h1>
+    <h2>Oromia Science Cafe Library Management System</h2>
+    
+    <div class="authority-name">
+        <strong>OROMIA SCIENCE AND TECHNOLOGY AUTHORITY (OSTA)</strong><br>
+        Oromia Region, Ethiopia
+    </div>
+    
+    <div class="location">
+        Finfine, Oromia Region, Ethiopia
+    </div>
+    
+    <div class="cover-info">
+        <table>
+            <tr>
+<td>Document Reference:</td>
+            <td>OSTA-OSCLMS-SRS-2026-001</td>
+            </tr>
+            <tr>
+                <td>Version:</td>
+                <td>1.0</td>
+            </tr>
+            <tr>
+                <td>Date:</td>
+                <td>March 19, 2026</td>
+            </tr>
+            <tr>
+                <td>Classification:</td>
+                <td>Technical Proposal Document</td>
+            </tr>
+            <tr>
+                <td>Status:</td>
+                <td>Final</td>
+            </tr>
+            <tr>
+                <td>Prepared By:</td>
+                <td><strong>Dereja Bidira</strong><br>Technology Incubation Center Coordinator<br>Oromia Science and Technology Authority</td>
+            </tr>
+            <tr>
+<td>Submitted To:</td>
+            <td><strong>Technology Capacity Building Directorate</strong><br>Oromia Science and Technology Authority</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- Document Control -->
+
+
+<h1>DOCUMENT CONTROL</h1>
+
+<h2>Version History</h2>
+<table class="version-table">
+    <thead>
+        <tr>
+            <th>Version</th>
+            <th>Date</th>
+            <th>Author</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1.0</td>
+            <td>March 19, 2026</td>
+            <td>Dereja Bidira</td>
+            <td>Initial SRS Document</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Approvals</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Role</th>
+            <th>Name</th>
+            <th>Signature</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Technology Incubation Center Coordinator</td>
+            <td>Dereja Bidira</td>
+            <td>_________________</td>
+            <td>__________</td>
+        </tr>
+        <tr>
+            <td>Technology Capacity Building Director</td>
+            <td>Habtamu Birhanu</td>
+            <td>_________________</td>
+            <td>__________</td>
+        </tr>
+        <tr>
+            <td>Director General</td>
+            <td>Mokenin Beyena</td>
+            <td>_________________</td>
+            <td>__________</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Document Distribution</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Organization</th>
+            <th>Contact Person</th>
+            <th>Copies</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Oromia Science and Technology Authority</td>
+            <td>Procurement Division</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>Technology Capacity Building Directorate</td>
+            <td>Habtamu Birhanu</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Library Department</td>
+            <td>Library Coordinator</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Bidders (Upon Request)</td>
+            <td>-</td>
+            <td>PDF</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h1>TABLE OF CONTENTS</h1>
+
+<div class="toc">
+    <div class="toc-item"><span>1. Introduction</span><span>5</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;1.1 Purpose of This Document</span><span>5</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;1.2 Scope of the System</span><span>5</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;1.3 Definitions, Acronyms, and Abbreviations</span><span>6</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;1.4 References</span><span>7</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;1.5 Overview of the Rest of the Document</span><span>7</span></div>
+    <div class="toc-item"><span>2. Overall Description</span><span>8</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;2.1 Product Perspective</span><span>8</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;2.2 Product Functions Summary</span><span>9</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;2.3 User Classes and Characteristics</span><span>10</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;2.4 Operating Environment</span><span>10</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;2.5 Design and Implementation Constraints</span><span>11</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;2.6 User Documentation Requirements</span><span>12</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;2.7 Assumptions and Dependencies</span><span>12</span></div>
+    <div class="toc-item"><span>3. Specific Requirements</span><span>13</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.1 External Interface Requirements</span><span>13</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.2 Functional Requirements</span><span>15</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.3 Performance Requirements</span><span>32</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.4 Security Requirements</span><span>33</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.5 Software Quality Attributes</span><span>34</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.6 Database Requirements</span><span>35</span></div>
+    <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.7 API Requirements</span><span>37</span></div>
+    <div class="toc-item"><span>4. Supporting Information</span><span>38</span></div>
+    <div class="toc-item"><span>5. Appendices</span><span>39</span></div>
+</div>
+
+
+
+<h1>1. INTRODUCTION</h1>
+
+<h2>1.1 Purpose of This Document</h2>
+<p>This Software Requirements Specification (SRS) document provides a comprehensive and detailed description of the <strong>Digital Library Management System (DLMS)</strong> proposed for the Oromia Science and Technology Authority (OSTA). The document is designed to serve as a complete requirements baseline for software development, procurement, and quality assurance activities.</p>
+
+<p>This SRS document is intended to:</p>
+<ul>
+    <li>Provide a complete understanding of all functional and non-functional requirements for the DLMS</li>
+    <li>Serve as a contractual baseline between OSTA and selected software vendor/developer</li>
+    <li>Guide the development team in designing and implementing the system according to specifications</li>
+    <li>Enable verification and validation teams to develop acceptance criteria and test plans</li>
+    <li>Facilitate communication between stakeholders, including technical and non-technical parties</li>
+    <li>Support procurement evaluation by providing clear, measurable requirements for bid assessment</li>
+</ul>
+
+<p>This document follows the <strong>IEEE Std 830-1998 (Recommended Practice for Software Requirements Specifications)</strong> standard and adheres to modern software engineering best practices.</p>
+
+<h2>1.2 Scope of the System</h2>
+
+<h3>1.2.1 System Boundaries</h3>
+<p>The Digital Library Management System (DLMS) is a comprehensive, web-based software solution designed to automate, manage, and streamline all library operations of the Oromia Science and Technology Authority.</p>
+
+<h4>Included in Scope:</h4>
+<ul>
+    <li>Library catalog management (books, journals, theses, e-resources)</li>
+    <li>Circulation management (checkout, return, renewal, reservations)</li>
+    <li>Member management and authentication</li>
+    <li>Online Public Access Catalog (OPAC) for public searching</li>
+    <li>Study room reservation system</li>
+    <li>Event management and registration</li>
+    <li>Digital collection and e-resource management</li>
+    <li>Communication and notification system</li>
+    <li>Administrative functions (reports, settings, backup, audit)</li>
+    <li>Print functionality (receipts, labels, member cards, reports)</li>
+</ul>
+
+<h4>Out of Scope:</h4>
+<ul>
+    <li>Physical RFID/tagging hardware integration (may be added later)</li>
+    <li>Inter-library loan (ILL) system</li>
+    <li>Mobile native applications (iOS/Android)</li>
+</ul>
+
+<h2>1.3 Definitions, Acronyms, and Abbreviations</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Term</th>
+            <th>Full Form</th>
+            <th>Definition</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>API</strong></td>
+            <td>Application Programming Interface</td>
+            <td>Standardized methods for communication between software components</td>
+        </tr>
+        <tr>
+            <td><strong>CRUD</strong></td>
+            <td>Create, Read, Update, Delete</td>
+            <td>Four basic database operations</td>
+        </tr>
+        <tr>
+            <td><strong>DDC</strong></td>
+            <td>Dewey Decimal Classification</td>
+            <td>Library classification system</td>
+        </tr>
+        <tr>
+            <td><strong>DLMS</strong></td>
+            <td>Digital Library Management System</td>
+            <td>The system described in this document</td>
+        </tr>
+        <tr>
+            <td><strong>ETB</strong></td>
+            <td>Ethiopian Birr</td>
+            <td>Currency of Ethiopia</td>
+        </tr>
+        <tr>
+            <td><strong>ISBN</strong></td>
+            <td>International Standard Book Number</td>
+            <td>Unique identifier for books</td>
+        </tr>
+        <tr>
+            <td><strong>MARC</strong></td>
+            <td>Machine-Readable Cataloging</td>
+            <td>Standard format for library catalog records</td>
+        </tr>
+        <tr>
+            <td><strong>OPAC</strong></td>
+            <td>Online Public Access Catalog</td>
+            <td>Public web interface for library catalog</td>
+        </tr>
+        <tr>
+            <td><strong>OSTA</strong></td>
+            <td>Oromia Science and Technology Authority</td>
+            <td>The client organization</td>
+        </tr>
+        <tr>
+            <td><strong>OSTSC</strong></td>
+            <td>Oromia Science and Technology Center</td>
+            <td>Library location (Adama)</td>
+        </tr>
+        <tr>
+            <td><strong>SRS</strong></td>
+            <td>Software Requirements Specification</td>
+            <td>This document type</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h2>1.4 References</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Reference</th>
+            <th>Description</th>
+            <th>Relevance</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>IEEE Std 830-1998</td>
+            <td>IEEE Recommended Practice for Software Requirements Specifications</td>
+            <td>Document structure and content guidelines</td>
+        </tr>
+        <tr>
+            <td>ISO/IEC 25010:2011</td>
+            <td>Systems and software engineering — SQuaRE</td>
+            <td>Quality model for requirements</td>
+        </tr>
+        <tr>
+            <td>WCAG 2.1 Level AA</td>
+            <td>Web Content Accessibility Guidelines</td>
+            <td>Accessibility compliance</td>
+        </tr>
+        <tr>
+            <td>OWASP Top 10 (2021)</td>
+            <td>Open Web Application Security Project</td>
+            <td>Security requirements baseline</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>1.5 Overview of the Rest of the Document</h2>
+<p>This SRS document is organized into five main sections:</p>
+<ol>
+    <li><strong>Section 1: Introduction</strong> - Provides context, scope, definitions, and references</li>
+    <li><strong>Section 2: Overall Description</strong> - Offers a high-level perspective of the system</li>
+    <li><strong>Section 3: Specific Requirements</strong> - Contains all detailed functional and non-functional requirements</li>
+    <li><strong>Section 4: Supporting Information</strong> - Additional documentation and assumptions</li>
+    <li><strong>Section 5: Appendices</strong> - Supporting technical details and supplementary information</li>
+</ol>
+
+
+
+<h1>2. OVERALL DESCRIPTION</h1>
+
+<h2>2.1 Product Perspective</h2>
+<p>The Digital Library Management System is a new, self-contained web application developed to modernize library operations at the Oromia Science and Technology Authority. The system replaces fragmented manual processes with a unified, automated platform accessible to all stakeholders.</p>
+
+<h3>2.1.1 System Architecture Overview</h3>
+<pre>
+┌─────────────────────────────────────────────────────────────┐
+│                    OSTSC DLMS Architecture                  │
+│                                                             │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐        │
+│  │  PUBLIC  │ │  MEMBER  │ │  STAFF   │ │  ADMIN   │        │
+│  │  MODULE  │ │  PORTAL  │ │  MODULE  │ │  PANEL   │        │
+│  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘        │
+│       └─────────────┴─────────────┴─────────────┘            │
+│                          │                                   │
+│         ┌────────────────┴────────────────┐                 │
+│         │      CORE BUSINESS LOGIC       │                 │
+│         │  • Authentication & Authorization│                 │
+│         │  • Catalog Management           │                 │
+│         │  • Circulation Engine           │                 │
+│         │  • Notification Service         │                 │
+│         └────────────────┬────────────────┘                 │
+│                          │                                   │
+│         ┌────────────────┴────────────────┐                 │
+│         │      DATA ACCESS LAYER          │                 │
+│         │      (MySQL Database)          │                 │
+│         └─────────────────────────────────┘                 │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+
+<h3>2.1.2 Module Overview</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Module</th>
+            <th>Description</th>
+            <th>Primary Users</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Public OPAC Module</strong></td>
+            <td>Web-based catalog search for discovering library materials</td>
+            <td>General public, researchers, students</td>
+        </tr>
+        <tr>
+            <td><strong>Member Portal Module</strong></td>
+            <td>Self-service area for account management and reservations</td>
+            <td>Registered library members</td>
+        </tr>
+        <tr>
+            <td><strong>Staff Module</strong></td>
+            <td>Operational tools for cataloging, circulation, and events</td>
+            <td>Library staff, catalogers</td>
+        </tr>
+        <tr>
+            <td><strong>Admin Module</strong></td>
+            <td>System administration, configuration, and reporting</td>
+            <td>System administrators</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2.2 Product Functions Summary</h2>
+
+<h3>Core Functional Areas</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Functional Area</th>
+            <th>Key Functions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Catalog Management</strong></td>
+            <td>Add/Edit/Delete bibliographic records; Multi-format support; Authority control; Barcode generation; DDC Classification</td>
+        </tr>
+        <tr>
+            <td><strong>Circulation Management</strong></td>
+            <td>Check-out/Check-in; Due date calculation; Loan renewal; Hold/Reservation; Overdue tracking; Fine calculation</td>
+        </tr>
+        <tr>
+            <td><strong>Member Management</strong></td>
+            <td>Registration and profile management; Role-based access control; Card number generation; Account status management</td>
+        </tr>
+        <tr>
+            <td><strong>OPAC & Discovery</strong></td>
+            <td>Quick search; Advanced search with filters; Keyword, author, title, ISBN, subject searches; Availability display</td>
+        </tr>
+        <tr>
+            <td><strong>Room Reservation</strong></td>
+            <td>Real-time availability; Time slot booking; Conflict prevention; Capacity management</td>
+        </tr>
+        <tr>
+            <td><strong>Event Management</strong></td>
+            <td>Event creation; Participant registration; Capacity management; Event filtering</td>
+        </tr>
+        <tr>
+            <td><strong>Digital Resources</strong></td>
+            <td>E-book links; E-journal access; Database integration; Digital collection repository</td>
+        </tr>
+        <tr>
+            <td><strong>Communication</strong></td>
+            <td>Email notifications; System announcements; Feedback handling; Newsletter subscription</td>
+        </tr>
+        <tr>
+            <td><strong>Reporting & Analytics</strong></td>
+            <td>Circulation statistics; Usage reports; Member activity; Data export (CSV/PDF)</td>
+        </tr>
+        <tr>
+            <td><strong>System Administration</strong></td>
+            <td>Settings management; User role configuration; Database backup/restore; Audit logging</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h2>2.3 User Classes and Characteristics</h2>
+
+<h3>User Class Definitions</h3>
+<table>
+    <thead>
+        <tr>
+            <th>User Class</th>
+            <th>Description</th>
+            <th>Access Rights</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Guest/Visitor</strong></td>
+            <td>Unauthenticated users browsing the OPAC</td>
+            <td>Read-only access to public catalog, events, e-resources</td>
+        </tr>
+        <tr>
+            <td><strong>Registered Member</strong></td>
+            <td>Library members with active accounts</td>
+            <td>Self-service: account, loans, reservations, wishlist, profile</td>
+        </tr>
+        <tr>
+            <td><strong>Library Staff</strong></td>
+            <td>Library employees handling daily operations</td>
+            <td>Full circulation, cataloging, room/event management</td>
+        </tr>
+        <tr>
+            <td><strong>Administrator</strong></td>
+            <td>System administrators managing the platform</td>
+            <td>Full system access, settings, backup, user management</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2.4 Operating Environment</h2>
+
+<h3>Server Requirements</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Component</th>
+            <th>Minimum Specification</th>
+            <th>Recommended Specification</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>CPU</strong></td>
+            <td>Dual-core 2.0 GHz</td>
+            <td>Quad-core 3.0 GHz or higher</td>
+        </tr>
+        <tr>
+            <td><strong>RAM</strong></td>
+            <td>4 GB</td>
+            <td>8 GB - 16 GB</td>
+        </tr>
+        <tr>
+            <td><strong>Storage</strong></td>
+            <td>100 GB HDD</td>
+            <td>500 GB SSD or higher</td>
+        </tr>
+        <tr>
+            <td><strong>Network</strong></td>
+            <td>100 Mbps</td>
+            <td>1 Gbps</td>
+        </tr>
+        <tr>
+            <td><strong>Uptime</strong></td>
+            <td>99%</td>
+            <td>99.5%</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Software Requirements</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Software</th>
+            <th>Version</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Operating System</strong></td>
+            <td>Linux (Ubuntu 20.04+) / Windows Server 2019+</td>
+            <td>Server platform</td>
+        </tr>
+        <tr>
+            <td><strong>Web Server</strong></td>
+            <td>Apache 2.4+ / Nginx 1.18+</td>
+            <td>HTTP/HTTPS server</td>
+        </tr>
+        <tr>
+            <td><strong>PHP</strong></td>
+            <td>8.0+</td>
+            <td>Server-side scripting</td>
+        </tr>
+        <tr>
+            <td><strong>Database</strong></td>
+            <td>MySQL 8.0+ / MariaDB 10.5+</td>
+            <td>Relational database</td>
+        </tr>
+        <tr>
+            <td><strong>SSL Certificate</strong></td>
+            <td>TLS 1.2+</td>
+            <td>HTTPS encryption</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Client Requirements</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Component</th>
+            <th>Specification</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Browsers</strong></td>
+            <td>Chrome 90+, Firefox 88+, Safari 14+, Edge 90+</td>
+        </tr>
+        <tr>
+            <td><strong>Screen Resolution</strong></td>
+            <td>Minimum 1024x768, Recommended 1920x1080</td>
+        </tr>
+        <tr>
+            <td><strong>Internet Connection</strong></td>
+            <td>Minimum 2 Mbps, Recommended 10 Mbps</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h2>2.5 Design and Implementation Constraints</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Constraint</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Technology Stack</strong></td>
+            <td>PHP 8.0+, MySQL 8.0+, HTML5, CSS3, Vanilla JavaScript</td>
+        </tr>
+        <tr>
+            <td><strong>Architecture</strong></td>
+            <td>Server-side rendering with AJAX for dynamic content</td>
+        </tr>
+        <tr>
+            <td><strong>Database</strong></td>
+            <td>Relational database (MySQL/MariaDB) using PDO</td>
+        </tr>
+        <tr>
+            <td><strong>Security</strong></td>
+            <td>OWASP guidelines; prepared statements for SQL; CSRF protection</td>
+        </tr>
+        <tr>
+            <td><strong>Accessibility</strong></td>
+            <td>WCAG 2.1 Level AA compliance</td>
+        </tr>
+        <tr>
+            <td><strong>Performance</strong></td>
+            <td>Page load < 3 seconds; search response < 2 seconds</td>
+        </tr>
+        <tr>
+            <td><strong>Responsive Design</strong></td>
+            <td>Mobile-first approach with breakpoints at 768px and 1024px</td>
+        </tr>
+        <tr>
+            <td><strong>Currency</strong></td>
+            <td>Ethiopian Birr (ETB) for all financial transactions</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2.6 User Documentation Requirements</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Document</th>
+            <th>Format</th>
+            <th>Audience</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>User Manual</strong></td>
+            <td>PDF, HTML Help</td>
+            <td>End users (Members, Public)</td>
+        </tr>
+        <tr>
+            <td><strong>Staff Guide</strong></td>
+            <td>PDF</td>
+            <td>Library staff</td>
+        </tr>
+        <tr>
+            <td><strong>Administrator Guide</strong></td>
+            <td>PDF</td>
+            <td>System administrators</td>
+        </tr>
+        <tr>
+            <td><strong>API Documentation</strong></td>
+            <td>HTML, Swagger/OpenAPI</td>
+            <td>Developers, integrators</td>
+        </tr>
+        <tr>
+            <td><strong>Installation Guide</strong></td>
+            <td>PDF</td>
+            <td>IT staff</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2.7 Assumptions and Dependencies</h2>
+
+<h3>General Assumptions</h3>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Assumption</th>
+            <th>Impact if Incorrect</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>A1</td>
+            <td>Users have access to modern web browsers</td>
+            <td>Requires additional browser support</td>
+        </tr>
+        <tr>
+            <td>A2</td>
+            <td>Library staff have basic computer literacy</td>
+            <td>Requires additional training</td>
+        </tr>
+        <tr>
+            <td>A3</td>
+            <td>Internet connectivity is available</td>
+            <td>Affects cloud deployment options</td>
+        </tr>
+        <tr>
+            <td>A4</td>
+            <td>Email service is available for notifications</td>
+            <td>Affects communication features</td>
+        </tr>
+        <tr>
+            <td>A5</td>
+            <td>Library has existing ISBN/EAN for books</td>
+            <td>Affects cataloging workflow</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h1>3. SPECIFIC REQUIREMENTS</h1>
+
+<h2>3.1 External Interface Requirements</h2>
+
+<h3>3.1.1 User Interface Specifications</h3>
+
+<h4>Visual Design System</h4>
+<table>
+    <thead>
+        <tr>
+            <th>Element</th>
+            <th>Specification</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Primary Color</strong></td>
+            <td>#c41e3a (Oromia Red)</td>
+        </tr>
+        <tr>
+            <td><strong>Secondary Color</strong></td>
+            <td>#1a1a1a (Oromia Black)</td>
+        </tr>
+        <tr>
+            <td><strong>Accent Color</strong></td>
+            <td>#f59e0b (Amber)</td>
+        </tr>
+        <tr>
+            <td><strong>Background</strong></td>
+            <td>#ffffff (White)</td>
+        </tr>
+        <tr>
+            <td><strong>Typography (Headings)</strong></td>
+            <td>Lora, serif (fallback: Georgia)</td>
+        </tr>
+        <tr>
+            <td><strong>Typography (Body)</strong></td>
+            <td>Inter, sans-serif (fallback: Segoe UI)</td>
+        </tr>
+        <tr>
+            <td><strong>Font Sizes</strong></td>
+            <td>Body: 14-16px; Headings: 24-48px</td>
+        </tr>
+        <tr>
+            <td><strong>Layout Grid</strong></td>
+            <td>12-column; Max-width: 1280px; Base spacing: 8px</td>
+        </tr>
+        <tr>
+            <td><strong>Icons</strong></td>
+            <td>Font Awesome 6.4.0</td>
+        </tr>
+        <tr>
+            <td><strong>Border Radius</strong></td>
+            <td>8-16px (rounded corners)</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>Public OPAC Interface Requirements</h4>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>UI Element</th>
+            <th>Description</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">UI-001</td>
+            <td>Search Bar</td>
+            <td>Prominent placement; Auto-suggest; Search by title, author, ISBN, subject</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-002</td>
+            <td>Advanced Search</td>
+            <td>Filters: Format, year range, language, location, availability</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-003</td>
+            <td>Results Display</td>
+            <td>Grid/List view options; Pagination; Sort options</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-004</td>
+            <td>Book Detail Page</td>
+            <td>Title, author, ISBN, publisher, year, availability, location</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-005</td>
+            <td>Category Browsing</td>
+            <td>Category navigation; New arrivals; Staff picks</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-006</td>
+            <td>Responsive Design</td>
+            <td>Fully functional on mobile, tablet, desktop</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-007</td>
+            <td>Accessibility</td>
+            <td>Keyboard navigation; Screen reader compatible; High contrast</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>Member Portal Interface Requirements</h4>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>UI Element</th>
+            <th>Description</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">UI-010</td>
+            <td>Member Dashboard</td>
+            <td>Current loans; Due dates; Reserved items; Fines; Account status</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-011</td>
+            <td>My Loans</td>
+            <td>Active loans list; Due dates; Renewal options</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-012</td>
+            <td>My Reservations</td>
+            <td>Reserved items; Queue position; Cancellation option</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-013</td>
+            <td>My Wishlist</td>
+            <td>Saved books; Add/Remove items</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">UI-014</td>
+            <td>My Profile</td>
+            <td>Personal information; Password change; Notification preferences</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h2>3.2 Functional Requirements</h2>
+
+<h3>3.2.1 Authentication and Authorization</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">AUTH-001</td>
+            <td>System shall provide secure login with email and password</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-002</td>
+            <td>System shall support password hashing with bcrypt algorithm (cost factor 10+)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-003</td>
+            <td>System shall implement session-based authentication with secure cookie settings</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-004</td>
+            <td>System shall provide "Remember Me" functionality with secure remember tokens</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-005</td>
+            <td>System shall implement password reset via email with time-limited tokens</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-006</td>
+            <td>System shall enforce minimum password length of 8 characters</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-007</td>
+            <td>System shall implement role-based access control (RBAC) with configurable roles</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-008</td>
+            <td>System shall prevent brute force attacks by locking accounts after 5 failed attempts for 15 minutes</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-009</td>
+            <td>System shall implement CSRF token protection on all state-changing forms</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-010</td>
+            <td>System shall log all authentication events (login, logout, failed attempts)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">AUTH-011</td>
+            <td>System shall support session timeout after 30 minutes of inactivity</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.2.2 Member Management</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">MEM-001</td>
+            <td>System shall allow new member registration with required field validation</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-002</td>
+            <td>System shall generate unique member card numbers in format: OSTSC-XXXXXX</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-003</td>
+            <td>System shall store member details: name, email, phone, address</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-004</td>
+            <td>System shall support account statuses: Active, Suspended, Pending</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-005</td>
+            <td>System shall allow members to update their own profile information</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-006</td>
+            <td>System shall allow members to change their password securely</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-007</td>
+            <td>System shall display member borrowing history with pagination</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-008</td>
+            <td>System shall allow staff to search and manage member accounts</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-009</td>
+            <td>System shall allow staff to suspend or reactivate member accounts with reason</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-010</td>
+            <td>System shall generate printable member ID cards with barcodes</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">MEM-011</td>
+            <td>System shall support configurable membership validity period (default: 1 year)</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h3>3.2.3 Catalog Management</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">CAT-001</td>
+            <td>System shall allow authorized staff to add new bibliographic records</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-002</td>
+            <td>System shall support metadata fields: Title, Author(s), ISBN, Publisher, Publication Year, Edition, Pages, Language, Description, Subject(s), DDC Classification, Cover placeholder</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-003</td>
+            <td>System shall support item types: Book, Reference, Journal, Thesis, AV Material, E-resource</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-004</td>
+            <td>System shall support multiple copies (items) per bibliographic record</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-005</td>
+            <td>System shall generate unique barcodes for each item in format: BKXXXXXX</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-006</td>
+            <td>System shall support hierarchical category/classification organization</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-007</td>
+            <td>System shall allow editing and deleting catalog records with proper authorization</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-008</td>
+            <td>System shall support withdrawal (retirement) of items with reason tracking</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-009</td>
+            <td>System shall maintain item location (shelf number) for each copy</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-010</td>
+            <td>System shall support authority records for authors and subjects</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-011</td>
+            <td>System shall support catalog import from CSV format</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-012</td>
+            <td>System shall support barcode/label printing for items</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-013</td>
+            <td>System shall allow marking items as "Featured" or "New Arrival"</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-014</td>
+            <td>System shall support OPAC visibility control per item</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-015</td>
+            <td>System shall track item status: Available, Borrowed, Reserved, Lost, Damaged, Withdrawn</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-016</td>
+            <td>System shall support cover image upload or URL reference</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-017</td>
+            <td>System shall support Ethiopian Collection flag for local content</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CAT-018</td>
+            <td>System shall support Children's Section flag for age-appropriate content</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h3>3.2.4 Circulation Management</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">CIR-001</td>
+            <td>System shall support book checkout with member and item validation</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-002</td>
+            <td>System shall automatically calculate due dates based on configurable circulation rules</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-003</td>
+            <td>System shall support book return processing with date recording</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-004</td>
+            <td>System shall support loan renewal with configurable maximum renewals (default: 2)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-005</td>
+            <td>System shall prevent checkout if member exceeds borrowing limit (default: 5 books)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-006</td>
+            <td>System shall prevent checkout if member has unpaid fines exceeding threshold</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-007</td>
+            <td>System shall support hold/reservation of unavailable items with queue management</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-008</td>
+            <td>System shall send due date reminder notifications (1 day before due)</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-009</td>
+            <td>System shall calculate overdue fines automatically (configurable rate, default: 5.00 ETB/day)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-010</td>
+            <td>System shall allow staff to waive fines with authorization and reason</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-011</td>
+            <td>System shall generate printable receipts for checkout and return transactions</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-012</td>
+            <td>System shall generate overdue notices/slips for overdue items</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-013</td>
+            <td>System shall support lost item reporting and replacement billing</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-014</td>
+            <td>System shall maintain complete, immutable loan history</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-015</td>
+            <td>System shall configure circulation rules: loan period, limits, fines</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">CIR-016</td>
+            <td>System shall prevent double checkout of same item</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.2.5 Online Public Access Catalog (OPAC)</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">OPAC-001</td>
+            <td>System shall provide a quick search box on the homepage</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-002</td>
+            <td>System shall support keyword search across title, author, ISBN, subject, classification</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-003</td>
+            <td>System shall support advanced search with filters: category, language, item type, availability</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-004</td>
+            <td>System shall display search results with pagination (default: 12 per page)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-005</td>
+            <td>System shall provide sorting options: relevance, title A-Z, author A-Z, year</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-006</td>
+            <td>System shall display item availability status (available copies / total copies)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-007</td>
+            <td>System shall display detailed item information on dedicated detail page</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-008</td>
+            <td>System shall allow browsing by category/subject</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-009</td>
+            <td>System shall display new arrivals section</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-010</td>
+            <td>System shall display staff picks/recommendations</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-011</td>
+            <td>System shall show item location (shelf number) on detail page</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">OPAC-012</td>
+            <td>System shall be fully responsive for mobile devices</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h3>3.2.6 Room Reservation System</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">ROOM-001</td>
+            <td>System shall manage study room inventory with details</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ROOM-002</td>
+            <td>System shall store room details: name, number, floor, capacity, description</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ROOM-003</td>
+            <td>System shall allow registered members to reserve rooms</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ROOM-004</td>
+            <td>System shall prevent double-booking of same time slot</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ROOM-005</td>
+            <td>System shall support time slot based reservations with start/end times</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ROOM-006</td>
+            <td>System shall allow members to cancel their own reservations</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ROOM-007</td>
+            <td>System shall display room availability calendar (date-based)</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ROOM-008</td>
+            <td>System shall allow staff to approve/reject pending reservations</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ROOM-009</td>
+            <td>System shall support reservation statuses: Pending, Approved, Cancelled</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.2.7 Event Management</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">EVT-001</td>
+            <td>System shall allow staff to create library events</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">EVT-002</td>
+            <td>System shall store event details: title, description, date, time, location, organizer</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">EVT-003</td>
+            <td>System shall allow member event registration</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">EVT-004</td>
+            <td>System shall manage event capacity limits with waitlist</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">EVT-005</td>
+            <td>System shall display upcoming events on public pages</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">EVT-006</td>
+            <td>System shall allow event filtering by date/month</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.2.8 Digital Collections and E-Resources</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">DIG-001</td>
+            <td>System shall manage e-resource links: e-books, e-journals, databases</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">DIG-002</td>
+            <td>System shall store resource metadata: title, type, URL, publisher, access type</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">DIG-003</td>
+            <td>System shall support access types: Open, Restricted, Subscription</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">DIG-004</td>
+            <td>System shall maintain digital collection repository with metadata</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">DIG-005</td>
+            <td>System shall display digital resources on public page</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h3>3.2.9 Communication and Notifications</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">COM-001</td>
+            <td>System shall send welcome email to new members upon registration</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">COM-002</td>
+            <td>System shall send due date reminder emails (1 day before)</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">COM-003</td>
+            <td>System shall send overdue notification emails</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">COM-004</td>
+            <td>System shall send hold available notification when reserved item is returned</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">COM-005</td>
+            <td>System shall provide in-app notification system with read/unread status</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">COM-006</td>
+            <td>System shall allow staff to create and publish system-wide announcements</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">COM-007</td>
+            <td>System shall handle member feedback/complaints with status tracking</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">COM-008</td>
+            <td>System shall provide newsletter subscription/unsubscription functionality</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">COM-009</td>
+            <td>System shall provide public contact form with captcha</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.2.10 Reporting and Analytics</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">RPT-001</td>
+            <td>System shall generate circulation statistics (total loans, active, overdue)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">RPT-002</td>
+            <td>System shall display most borrowed books (top 10)</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">RPT-003</td>
+            <td>System shall display most active members (top 10)</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">RPT-004</td>
+            <td>System shall show monthly/yearly loan trends with charts</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">RPT-005</td>
+            <td>System shall display books by category distribution</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">RPT-006</td>
+            <td>System shall show overdue statistics and trends</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">RPT-007</td>
+            <td>System shall display visual charts/graphs (bar, line, pie)</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">RPT-008</td>
+            <td>System shall support data export to CSV format</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">RPT-009</td>
+            <td>System shall support report printing</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">RPT-010</td>
+            <td>System shall display recent activity log</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.2.11 System Administration</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">ADM-001</td>
+            <td>System shall provide centralized settings management interface</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ADM-002</td>
+            <td>System shall support full database backup with download</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ADM-003</td>
+            <td>System shall support database restore from backup file</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ADM-004</td>
+            <td>System shall support data import from CSV</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ADM-005</td>
+            <td>System shall support data export to CSV</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ADM-006</td>
+            <td>System shall maintain audit log of all significant operations</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ADM-007</td>
+            <td>System shall provide system health diagnostics</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">ADM-008</td>
+            <td>System shall allow user activity tracking</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h2>3.3 Performance Requirements</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Target</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">PERF-001</td>
+            <td>Page load time for OPAC pages</td>
+            <td>&lt; 3 seconds</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">PERF-002</td>
+            <td>Page load time for Admin pages</td>
+            <td>&lt; 5 seconds</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">PERF-003</td>
+            <td>Search response time</td>
+            <td>&lt; 2 seconds</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">PERF-004</td>
+            <td>Checkout transaction processing time</td>
+            <td>&lt; 1 second</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">PERF-005</td>
+            <td>Concurrent users support</td>
+            <td>50+ simultaneous users</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">PERF-006</td>
+            <td>Database query response time</td>
+            <td>&lt; 500ms for standard queries</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">PERF-007</td>
+            <td>System availability/uptime</td>
+            <td>99.5% during operating hours</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">PERF-008</td>
+            <td>Recovery Time Objective (RTO)</td>
+            <td>&lt; 4 hours</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">PERF-009</td>
+            <td>Recovery Point Objective (RPO)</td>
+            <td>&lt; 1 hour</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>3.4 Security Requirements</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Req ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="req-id">SEC-001</td>
+            <td>All communications via HTTPS (TLS 1.2+)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-002</td>
+            <td>Password hashing with bcrypt (cost factor 10+)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-003</td>
+            <td>SQL injection prevention via prepared statements</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-004</td>
+            <td>XSS prevention via output encoding (htmlspecialchars)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-005</td>
+            <td>CSRF token protection on all forms</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-006</td>
+            <td>Session timeout after 30 minutes inactivity</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-007</td>
+            <td>Secure session cookies (HttpOnly, Secure, SameSite)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-008</td>
+            <td>Role-based access control enforcement on all pages</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-009</td>
+            <td>Input validation on all user inputs (server-side)</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-010</td>
+            <td>Comprehensive audit logging of sensitive operations</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-011</td>
+            <td>Regular security updates and patching policy</td>
+            <td><span class="priority-must">Must Have</span></td>
+        </tr>
+        <tr>
+            <td class="req-id">SEC-012</td>
+            <td>Rate limiting on login attempts</td>
+            <td><span class="priority-should">Should Have</span></td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h2>3.5 Software Quality Attributes</h2>
+
+<h3>3.5.1 Reliability</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Attribute</th>
+            <th>Requirement</th>
+            <th>Metric</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Mean Time Between Failures (MTBF)</td>
+            <td>&gt; 2000 hours</td>
+            <td>Calculation</td>
+        </tr>
+        <tr>
+            <td>Error rate</td>
+            <td>&lt; 0.1% of transactions</td>
+            <td>Monitoring</td>
+        </tr>
+        <tr>
+            <td>Data integrity</td>
+            <td>100% accuracy in transactions</td>
+            <td>Validation</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.5.2 Maintainability</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Attribute</th>
+            <th>Requirement</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Code documentation</td>
+            <td>Inline comments for complex logic</td>
+        </tr>
+        <tr>
+            <td>Modular architecture</td>
+            <td>Separate modules with defined interfaces</td>
+        </tr>
+        <tr>
+            <td>Configuration management</td>
+            <td>Database-driven settings (no hardcoding)</td>
+        </tr>
+        <tr>
+            <td>Version control compatibility</td>
+            <td>Git-compatible repository structure</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.5.3 Usability</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Attribute</th>
+            <th>Requirement</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Learning curve</td>
+            <td>Basic features usable within 1 hour</td>
+        </tr>
+        <tr>
+            <td>Navigation</td>
+            <td>Intuitive menu structure with breadcrumbs</td>
+        </tr>
+        <tr>
+            <td>Help system</td>
+            <td>Context-sensitive help available</td>
+        </tr>
+        <tr>
+            <td>Error messages</td>
+            <td>Clear, user-friendly, actionable messages</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.5.4 Portability</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Attribute</th>
+            <th>Requirement</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Browser compatibility</td>
+            <td>Chrome, Firefox, Safari, Edge (latest 2 versions)</td>
+        </tr>
+        <tr>
+            <td>Operating system</td>
+            <td>Linux, Windows Server compatible</td>
+        </tr>
+        <tr>
+            <td>Database portability</td>
+            <td>Compatible with MySQL/MariaDB</td>
+        </tr>
+        <tr>
+            <td>Responsive design</td>
+            <td>Desktop, tablet, mobile optimization</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.5.5 Scalability</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Attribute</th>
+            <th>Requirement</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>User capacity</td>
+            <td>Support 10,000+ registered members</td>
+        </tr>
+        <tr>
+            <td>Catalog capacity</td>
+            <td>Support 100,000+ bibliographic records</td>
+        </tr>
+        <tr>
+            <td>Transaction capacity</td>
+            <td>Handle 1,000+ daily transactions</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h2>3.6 Database Requirements</h2>
+
+<h3>3.6.1 Database Schema Overview (24 Tables)</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Table Name</th>
+            <th>Primary Purpose</th>
+            <th>Key Fields</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>users</strong></td>
+            <td>Member and staff accounts</td>
+            <td>id, name, email, password, role, phone, card_number, status</td>
+        </tr>
+        <tr>
+            <td><strong>categories</strong></td>
+            <td>Book classification</td>
+            <td>id, name, description, parent_id</td>
+        </tr>
+        <tr>
+            <td><strong>books</strong></td>
+            <td>Bibliographic records</td>
+            <td>id, title, author, isbn, publisher, year, classification, item_type, category_id</td>
+        </tr>
+        <tr>
+            <td><strong>items</strong></td>
+            <td>Physical copies</td>
+            <td>id, book_id, barcode, status, shelf_location</td>
+        </tr>
+        <tr>
+            <td><strong>loans</strong></td>
+            <td>Circulation records</td>
+            <td>id, item_id, user_id, loan_date, due_date, return_date, renewal_count, status</td>
+        </tr>
+        <tr>
+            <td><strong>fines</strong></td>
+            <td>Fine management</td>
+            <td>id, user_id, loan_id, amount, reason, status, paid_date</td>
+        </tr>
+        <tr>
+            <td><strong>rooms</strong></td>
+            <td>Study rooms</td>
+            <td>id, name, room_number, floor, capacity, status</td>
+        </tr>
+        <tr>
+            <td><strong>room_reservations</strong></td>
+            <td>Room bookings</td>
+            <td>id, room_id, user_id, date, start_time, end_time, status</td>
+        </tr>
+        <tr>
+            <td><strong>events</strong></td>
+            <td>Library events</td>
+            <td>id, title, description, event_date, start_time, location, max_participants, status</td>
+        </tr>
+        <tr>
+            <td><strong>event_registrations</strong></td>
+            <td>Event signups</td>
+            <td>id, event_id, user_id, status</td>
+        </tr>
+        <tr>
+            <td><strong>feedback</strong></td>
+            <td>Member feedback</td>
+            <td>id, user_id, name, email, message_type, message, admin_response, status</td>
+        </tr>
+        <tr>
+            <td><strong>contact_messages</strong></td>
+            <td>Contact form submissions</td>
+            <td>id, name, email, subject, message, status</td>
+        </tr>
+        <tr>
+            <td><strong>newsletter</strong></td>
+            <td>Newsletter subscribers</td>
+            <td>id, email, status</td>
+        </tr>
+        <tr>
+            <td><strong>wishlists</strong></td>
+            <td>Member wishlists</td>
+            <td>id, user_id, book_id</td>
+        </tr>
+        <tr>
+            <td><strong>staff_picks</strong></td>
+            <td>Staff recommendations</td>
+            <td>id, book_id, staff_name, recommendation, display_order</td>
+        </tr>
+        <tr>
+            <td><strong>circulation_rules</strong></td>
+            <td>Loan policies</td>
+            <td>id, rule_number, title, description, is_active</td>
+        </tr>
+        <tr>
+            <td><strong>eresources</strong></td>
+            <td>Digital resource links</td>
+            <td>id, title, resource_type, url, publisher, access_type</td>
+        </tr>
+        <tr>
+            <td><strong>settings</strong></td>
+            <td>Configuration</td>
+            <td>id, setting_key, setting_value</td>
+        </tr>
+        <tr>
+            <td><strong>notifications</strong></td>
+            <td>User alerts</td>
+            <td>id, user_id, title, message, type, is_read</td>
+        </tr>
+        <tr>
+            <td><strong>announcements</strong></td>
+            <td>System notices</td>
+            <td>id, title, content, type, is_published, start_date, end_date</td>
+        </tr>
+        <tr>
+            <td><strong>authorities</strong></td>
+            <td>Authority records</td>
+            <td>id, type, name, use_count</td>
+        </tr>
+        <tr>
+            <td><strong>acquisitions</strong></td>
+            <td>Purchase requests</td>
+            <td>id, title, author, isbn, publisher, suggested_by, status, cost, notes</td>
+        </tr>
+        <tr>
+            <td><strong>digital_collections</strong></td>
+            <td>Digital repository</td>
+            <td>id, title, description, collection_type, author_name, year, access_type, status</td>
+        </tr>
+        <tr>
+            <td><strong>audit_log</strong></td>
+            <td>Activity tracking</td>
+            <td>id, user_id, action, table_name, record_id, details, ip_address, created_at</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.6.2 Database Conventions</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Convention</th>
+            <th>Standard</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Naming Convention</td>
+            <td>snake_case for tables and columns</td>
+        </tr>
+        <tr>
+            <td>Primary Keys</td>
+            <td>id (INT, AUTO_INCREMENT)</td>
+        </tr>
+        <tr>
+            <td>Foreign Keys</td>
+            <td>{table}_id naming convention</td>
+        </tr>
+        <tr>
+            <td>Timestamps</td>
+            <td>created_at DATETIME DEFAULT CURRENT_TIMESTAMP</td>
+        </tr>
+        <tr>
+            <td>Character Set</td>
+            <td>utf8mb4_unicode_ci</td>
+        </tr>
+        <tr>
+            <td>Storage Engine</td>
+            <td>InnoDB (supports transactions)</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h2>3.7 API Requirements (Future Integration)</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Endpoint</th>
+            <th>Method</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>/api/v1/search</td>
+            <td>GET</td>
+            <td>Search catalog</td>
+        </tr>
+        <tr>
+            <td>/api/v1/books</td>
+            <td>GET/POST</td>
+            <td>List/Create books</td>
+        </tr>
+        <tr>
+            <td>/api/v1/books/{id}</td>
+            <td>GET/PUT/DELETE</td>
+            <td>Book operations</td>
+        </tr>
+        <tr>
+            <td>/api/v1/loans</td>
+            <td>GET/POST</td>
+            <td>List/Create loans</td>
+        </tr>
+        <tr>
+            <td>/api/v1/members</td>
+            <td>GET/POST</td>
+            <td>List/Create members</td>
+        </tr>
+        <tr>
+            <td>/api/v1/auth/login</td>
+            <td>POST</td>
+            <td>User authentication</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h1>4. SUPPORTING INFORMATION</h1>
+
+<h2>4.1 Library Information</h2>
+<table>
+    <tr>
+        <td><strong>Institution:</strong></td>
+        <td>Oromia Science and Technology Authority (OSTA)</td>
+    </tr>
+    <tr>
+        <td><strong>Library Name:</strong></td>
+        <td>Oromia Science Cafe (OSTSC) Library</td>
+    </tr>
+    <tr>
+        <td><strong>Location:</strong></td>
+        <td>Finfine, Oromia Region, Ethiopia</td>
+    </tr>
+    <tr>
+        <td><strong>Mission:</strong></td>
+        <td>To provide comprehensive information services supporting education, research, and innovation in science and technology for the Oromia region through the Science Cafe Library.</td>
+    </tr>
+</table>
+
+<h2>4.2 Document Author Information</h2>
+<table>
+    <tr>
+        <td><strong>Author:</strong></td>
+        <td>Dereja Bidira</td>
+    </tr>
+    <tr>
+        <td><strong>Position:</strong></td>
+        <td>Technology Incubation Center Coordinator</td>
+    </tr>
+    <tr>
+        <td><strong>Organization:</strong></td>
+        <td>Oromia Science and Technology Authority</td>
+    </tr>
+    <tr>
+        <td><strong>Email:</strong></td>
+        <td>derefilansi@gmail.com</td>
+    </tr>
+    <tr>
+        <td><strong>Phone:</strong></td>
+        <td>+251 924 936 988</td>
+    </tr>
+</table>
+
+<h2>4.3 Compliance and Standards</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Standard</th>
+            <th>Description</th>
+            <th>Requirement Level</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>IEEE 830-1998</td>
+            <td>Software Requirements Specification standard</td>
+            <td>Must Follow</td>
+        </tr>
+        <tr>
+            <td>WCAG 2.1 Level AA</td>
+            <td>Web accessibility guidelines</td>
+            <td>Must Comply</td>
+        </tr>
+        <tr>
+            <td>OWASP Top 10</td>
+            <td>Application security guidelines</td>
+            <td>Must Follow</td>
+        </tr>
+        <tr>
+            <td>ISO/IEC 25010</td>
+            <td>Software quality requirements</td>
+            <td>Should Follow</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+<h1>5. APPENDICES</h1>
+
+<h2>Appendix A: Default Circulation Rules</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Rule #</th>
+            <th>Title</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Guarantee Letter Required</td>
+            <td>A guarantee letter is required for book borrowing.</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Timely Return</td>
+            <td>Members should return borrowed books timely.</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Good Condition</td>
+            <td>Members should return books in good condition.</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Renewal Notice</td>
+            <td>Notify library ahead of time for renewals.</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>No Food/Drinks</td>
+            <td>Avoid food and drinks while reading.</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Page Care</td>
+            <td>Don't unfold pages of books.</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>Book Integrity</td>
+            <td>Do not dismantle books.</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>Page Count Verification</td>
+            <td>Library registers page count before/after.</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>Reading Location</td>
+            <td>Do not read books in inappropriate places.</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>No Writing on Books</td>
+            <td>Don't write or highlight on books.</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>No Transfer</td>
+            <td>Don't pass books to third parties.</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>Keep Book Jacket</td>
+            <td>Removing book jackets is forbidden.</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>Alert Reading</td>
+            <td>Don't borrow unless you're alert enough to read.</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>Personal Care</td>
+            <td>Keep borrowed books safe.</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>Lost/Damaged Replacement</td>
+            <td>Pay current market price for lost/damaged books.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Appendix B: Default Categories</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Category Name</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>All Books</td><td>Complete book collection</td></tr>
+        <tr><td>Elementary and High School Text Books</td><td>Educational textbooks for K-12</td></tr>
+        <tr><td>Computer Science</td><td>Computing and IT resources</td></tr>
+        <tr><td>Philosophy and Psychology</td><td>Philosophy, ethics, and psychology</td></tr>
+        <tr><td>Religion</td><td>Religious and spiritual texts</td></tr>
+        <tr><td>Social Sciences</td><td>Sociology, economics, politics</td></tr>
+        <tr><td>Languages</td><td>Language learning resources</td></tr>
+        <tr><td>Natural Science</td><td>Biology, chemistry, physics</td></tr>
+        <tr><td>Literature</td><td>Fiction, poetry, drama</td></tr>
+        <tr><td>History and Geography</td><td>Historical and geographical studies</td></tr>
+        <tr><td>Technology</td><td>Engineering and applied sciences</td></tr>
+        <tr><td>Art and Creation</td><td>Visual arts and creative works</td></tr>
+        <tr><td>Ethiopian Collection</td><td>Ethiopian and Eritrean heritage</td></tr>
+        <tr><td>Reference</td><td>Dictionaries, encyclopedias, atlases</td></tr>
+    </tbody>
+</table>
+
+
+
+<h2>Appendix C: Default Settings</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Setting Key</th>
+            <th>Default Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>library_name</td><td>Oromia Science and Technology Science Cafe (OSTSC)</td></tr>
+        <tr><td>library_address</td><td>Finfine, Oromia Region, Ethiopia</td></tr>
+        <tr><td>library_phone</td><td>+251 924 936 988</td></tr>
+        <tr><td>library_email</td><td>admin@ostsc.org.et</td></tr>
+        <tr><td>opening_hours_weekday</td><td>8:00 AM - 8:00 PM</td></tr>
+        <tr><td>opening_hours_saturday</td><td>9:00 AM - 6:00 PM</td></tr>
+        <tr><td>opening_hours_sunday</td><td>Closed</td></tr>
+        <tr><td>loan_duration_days</td><td>14</td></tr>
+        <tr><td>max_books_per_member</td><td>5</td></tr>
+        <tr><td>max_renewal_count</td><td>2</td></tr>
+        <tr><td>overdue_fine_per_day</td><td>5.00 ETB</td></tr>
+        <tr><td>membership_duration_years</td><td>1</td></tr>
+        <tr><td>email_notifications</td><td>Enabled</td></tr>
+        <tr><td>newsletter_enabled</td><td>Enabled</td></tr>
+        <tr><td>welcome_message</td><td>Welcome to OSTSC Library!</td></tr>
+    </tbody>
+</table>
+
+<h2>Appendix D: Glossary</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Term</th>
+            <th>Definition</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Barcode</strong></td><td>Machine-readable representation of data in visual pattern</td></tr>
+        <tr><td><strong>Check-out</strong></td><td>Process of lending an item to a member</td></tr>
+        <tr><td><strong>Check-in</strong></td><td>Process of returning a borrowed item</td></tr>
+        <tr><td><strong>Due Date</strong></td><td>Date by which borrowed item must be returned</td></tr>
+        <tr><td><strong>Fine</strong></td><td>Monetary penalty for late return</td></tr>
+        <tr><td><strong>Hold/Reserve</strong></td><td>Request to be notified when unavailable item becomes available</td></tr>
+        <tr><td><strong>Item</strong></td><td>Individual copy of a bibliographic record</td></tr>
+        <tr><td><strong>Loan Period</strong></td><td>Duration for which an item can be borrowed</td></tr>
+        <tr><td><strong>OPAC</strong></td><td>Online Public Access Catalog - public search interface</td></tr>
+        <tr><td><strong>Overdue</strong></td><td>Item not returned by due date</td></tr>
+        <tr><td><strong>Renewal</strong></td><td>Extension of loan period</td></tr>
+        <tr><td><strong>Shelf Location</strong></td><td>Physical location of item in library</td></tr>
+        <tr><td><strong>Staff Pick</strong></td><td>Book recommended by library staff</td></tr>
+        <tr><td><strong>Withdrawal</strong></td><td>Removal of item from active collection</td></tr>
+    </tbody>
+</table>
+
+<hr>
+
+<p style="text-align: center; font-size: 10pt; color: #666;">
+<strong>DOCUMENT END</strong><br><br>
+&copy; 2026 Oromia Science and Technology Authority (OSTA) - Science Cafe Library<br>
+All Rights Reserved<br><br>
+<i>This document contains confidential information intended solely for the use of the Oromia Science and Technology Authority, Technology Capacity Building Directorate, and authorized bidders. Reproduction, distribution, or use without explicit written consent is prohibited.</i>
+</p>
+
+</body>
+</html>

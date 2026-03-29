@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oromia Science Cafe Library - User Manual</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm 1.5cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: white;
+            widows: 2;
+            orphans: 2;
+        }
+        
+        /* ==================== COVER ==================== */
+        .cover {
+            width: 100%;
+            min-height: 250mm;
+            padding: 2cm;
+            text-align: center;
+            border: 3px double #dc2626;
+            margin: 0.5cm;
+            page-break-after: always;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cover-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid #dc2626;
+            margin-bottom: 0.4cm;
+            object-fit: contain;
+        }
+        
+        .cover-org {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #dc2626;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.15cm;
+        }
+        
+        .cover-badge {
+            background: linear-gradient(135deg, #1e3a5f, #2d5a87);
+            color: white;
+            padding: 0.25cm 0.8cm;
+            border-radius: 20px;
+            font-size: 9pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0.4cm 0;
+        }
+        
+        .cover-title {
+            font-size: 22pt;
+            font-weight: bold;
+            color: #1a1a2e;
+            line-height: 1.3;
+            margin: 0.3cm 0;
+        }
+        
+        .cover-subtitle {
+            font-size: 12pt;
+            color: #666;
+            margin-bottom: 0.6cm;
+        }
+        
+        .cover-info {
+            width: 260px;
+            text-align: left;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 0.35cm;
+            background: #fafafa;
+            margin: 0.3cm 0;
+            font-size: 9pt;
+        }
+        
+        .cover-info table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .cover-info td {
+            padding: 0.08cm 0.12cm;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cover-info td:first-child {
+            font-weight: bold;
+            color: #666;
+            width: 40%;
+        }
+        
+        .cover-info tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* ==================== PAGES ==================== */
+        .page {
+            padding: 1cm 0.5cm;
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+        
+        .page:last-child {
+            page-break-after: auto;
+        }
+        
+        .section {
+            margin-bottom: 0.4cm;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            font-size: 13pt;
+            font-weight: bold;
+            color: #1e3a5f;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-bottom: 0.12cm;
+            margin-bottom: 0.25cm;
+            border-bottom: 2px solid #1e3a5f;
+        }
+        
+        .subsection-title {
+            font-size: 11pt;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 0.35cm 0 0.15cm;
+            padding-left: 0.15cm;
+            border-left: 3px solid #dc2626;
+            page-break-after: avoid;
+        }
+        
+        p {
+            text-align: justify;
+            margin-bottom: 0.15cm;
+            text-indent: 0.4cm;
+        }
+        
+        ul, ol {
+            margin: 0.15cm 0 0.25cm 0.5cm;
+        }
+        
+        li {
+            margin-bottom: 0.08cm;
+            page-break-inside: avoid;
+        }
+        
+        /* ==================== STEP BOXES ==================== */
+        .step-box {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 0.3cm;
+            margin: 0.2cm 0;
+            page-break-inside: avoid;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            color: #1e3a5f;
+            font-size: 10pt;
+            margin-bottom: 0.1cm;
+            display: flex;
+            align-items: center;
+            gap: 0.15cm;
+        }
+        
+        .step-number {
+            background: #dc2626;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9pt;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        /* ==================== TIP BOX ==================== */
+        .tip-box {
+            background: #fffbeb;
+            border-left: 3px solid #f59e0b;
+            padding: 0.25cm 0.3cm;
+            margin: 0.2cm 0;
+            page-break-inside: avoid;
+        }
+        
+        .tip-title {
+            font-weight: bold;
+            color: #d97706;
+            font-size: 9pt;
+            margin-bottom: 0.08cm;
+        }
+        
+        .tip-box p {
+            margin: 0;
+            text-indent: 0;
+            font-size: 9pt;
+        }
+        
+        /* ==================== INFO BOX ==================== */
+        .info-box {
+            background: #eff6ff;
+            border-left: 3px solid #3b82f6;
+            padding: 0.25cm 0.3cm;
+            margin: 0.2cm 0;
+            page-break-inside: avoid;
+        }
+        
+        .info-box p {
+            margin: 0;
+            text-indent: 0;
+            font-size: 9pt;
+            color: #1e3a5f;
+        }
+        
+        /* ==================== TABLE ==================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.25cm 0;
+            font-size: 9pt;
+            border: 1px solid #e5e7eb;
+            page-break-inside: avoid;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #1e3a5f, #2d5a87);
+            color: white;
+            font-weight: bold;
+            padding: 0.2cm;
+            text-align: left;
+            font-size: 8pt;
+        }
+        
+        td {
+            padding: 0.15cm;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+        
+        /* ==================== FOOTER ==================== */
+        .page-footer {
+            margin-top: 0.4cm;
+            padding-top: 0.2cm;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            font-size: 8pt;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-badge {
+            display: inline-block;
+            background: #1e3a5f;
+            color: white;
+            padding: 0.08cm 0.3cm;
+            border-radius: 10px;
+            font-size: 7pt;
+            font-weight: bold;
+        }
+        
+        /* ==================== PRINT ==================== */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        
+        /* ==================== NAVIGATION ==================== */
+        .quick-nav {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 0.3cm;
+            margin: 0.3cm 0;
+            page-break-inside: avoid;
+        }
+        
+        .quick-nav-title {
+            font-weight: bold;
+            color: #1e3a5f;
+            font-size: 10pt;
+            margin-bottom: 0.15cm;
+        }
+        
+        .quick-nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.15cm;
+        }
+        
+        .quick-nav-links a {
+            background: #1e3a5f;
+            color: white;
+            padding: 0.1cm 0.2cm;
+            border-radius: 4px;
+            font-size: 8pt;
+            text-decoration: none;
+        }
+        
+        .quick-nav-links a:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== PAGE 1: COVER ==================== -->
+    <div class="cover">
+        <img src="assets/images/logo.jpg" alt="OSTSC Logo" class="cover-logo" onerror="this.style.display='none'">
+        <p class="cover-org">Oromia Science and Technology Authority</p>
+        
+        <div class="cover-badge">User Guide</div>
+        
+        <h1 class="cover-title">Oromia Science Cafe Library<br>User Manual</h1>
+        <p class="cover-subtitle">Step-by-Step Guide for Library Members</p>
+        
+        <div class="cover-info">
+            <table>
+                <tr><td>Version:</td><td>1.0</td></tr>
+                <tr><td>Date:</td><td><?= date('F Y') ?></td></tr>
+                <tr><td>For:</td><td>Library Members</td></tr>
+            </table>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 2: INTRODUCTION ==================== -->
+    <div class="page">
+        <div class="section">
+            <h2 class="section-title">Welcome to Oromia Science Cafe Library</h2>
+            
+            <p>Welcome to the Oromia Science Cafe Library! This manual will help you navigate and use all the features of our digital library system. Whether you're searching for books, borrowing materials, reserving study rooms, or accessing digital resources, this guide will walk you through each step.</p>
+            
+            <div class="quick-nav">
+                <p class="quick-nav-title">Quick Navigation</p>
+                <div class="quick-nav-links">
+                    <a href="#search">Searching Books</a>
+                    <a href="#borrow">Borrowing Books</a>
+                    <a href="#return">Returning Books</a>
+                    <a href="#rooms">Study Rooms</a>
+                    <a href="#events">Events</a>
+                    <a href="#digital">Digital Collections</a>
+                    <a href="#account">My Account</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">How to Access the Library</h2>
+            
+            <h3 class="subsection-title">Website Address</h3>
+            <p>Open your web browser and go to:</p>
+            <div class="info-box">
+                <p><strong>http://localhost/ostsc/</strong> (for local setup)</p>
+            </div>
+            
+            <h3 class="subsection-title">Creating an Account</h3>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Click "Register" Button</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">On the homepage, click the "Register" or "Sign Up" button in the top right corner.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Fill in Your Details</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Enter your full name, email address, and create a secure password.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Verify Your Email</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Check your email for a confirmation link and click it to activate your account.</p>
+            </div>
+            
+            <div class="tip-box">
+                <p class="tip-title">Tip: Your Library Card</p>
+                <p>After registration, you'll receive a library card number. Keep this number safe - you'll need it for borrowing books.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Logging In</h2>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Go to Login Page</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click the "Login" button on the top right of the homepage.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Enter Credentials</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Enter your email address and password, then click "Sign In".</p>
+            </div>
+            
+            <div class="tip-box">
+                <p class="tip-title">Forgot Password?</p>
+                <p>Click "Forgot Password" on the login page and enter your email. You'll receive instructions to reset your password.</p>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 3: SEARCHING BOOKS ==================== -->
+    <div class="page" id="search">
+        <div class="section">
+            <h2 class="section-title">Searching the Book Catalog</h2>
+            
+            <p>The Online Public Access Catalog (OPAC) allows you to search our entire collection of books, journals, and other materials.</p>
+            
+            <h3 class="subsection-title">How to Search</h3>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Go to Catalog</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click on "Catalog" in the main menu or navigation bar.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Enter Search Terms</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">You can search by:
+                    <ul style="margin: 0.1cm 0 0.1cm 0.3cm;">
+                        <li>Book title</li>
+                        <li>Author name</li>
+                        <li>ISBN number</li>
+                        <li>Subject or keyword</li>
+                    </ul>
+                </p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Click Search</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Press Enter or click the Search button to see results.</p>
+            </div>
+            
+            <h3 class="subsection-title">Filtering Results</h3>
+            <p>After searching, you can filter results by:</p>
+            <ul>
+                <li><strong>Category:</strong> Computer Science, Literature, History, etc.</li>
+                <li><strong>Language:</strong> English, Amharic, Oromiffa</li>
+                <li><strong>Item Type:</strong> Books, Reference, Journals</li>
+            </ul>
+            
+            <h3 class="subsection-title">Viewing Book Details</h3>
+            <p>Click on any book to see detailed information including:</p>
+            <ul>
+                <li>Full title and author</li>
+                <li>Publisher and publication year</li>
+                <li>Number of copies available</li>
+                <li>Shelf location</li>
+                <li>Book description</li>
+            </ul>
+            
+            <div class="tip-box">
+                <p class="tip-title">Availability Status</p>
+                <p>Green badge = Available | Red badge = Not available (check back later or reserve)</p>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 4: BORROWING & RETURNING ==================== -->
+    <div class="page" id="borrow">
+        <div class="section">
+            <h2 class="section-title">Borrowing Books</h2>
+            
+            <p>As a registered member, you can borrow books from our collection. Here's how:</p>
+            
+            <h3 class="subsection-title">Borrowing Process</h3>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Find Your Book</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Search for the book in the catalog and check that it's available.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Request Borrowing</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Visit the library in person or use the "Borrow" button if available online.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Provide Library Card</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Show your library card to the librarian. You'll receive a receipt with the due date.</p>
+            </div>
+            
+            <h3 class="subsection-title">Borrowing Rules</h3>
+            <table>
+                <tr><th>Rule</th><th>Details</th></tr>
+                <tr><td>Loan Period</td><td>14 days for regular books</td></tr>
+                <tr><td>Maximum Books</td><td>5 books at a time</td></tr>
+                <tr><td>Renewals</td><td>Up to 2 times (if no one is waiting)</td></tr>
+                <tr><td>Guarantee Letter</td><td>May be required for new members</td></tr>
+            </table>
+        </div>
+        
+        <div class="section" id="return">
+            <h2 class="section-title">Returning Books</h2>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Visit the Library</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Bring your books to the library before or on the due date.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Return at Counter</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Hand your books to the librarian. They'll check them in and give you a receipt.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Get Confirmation</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Keep your receipt until you see the book removed from your account.</p>
+            </div>
+            
+            <div class="tip-box">
+                <p class="tip-title">Returning After Hours</p>
+                <p>Some libraries have a drop box for after-hours returns. Books are checked in the next business day.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Renewing Books</h2>
+            
+            <p>If you need more time with a book, you can renew it:</p>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Log In to Your Account</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Go to "My Account" section on the website.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> View Your Loans</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click on "My Loans" to see your borrowed books.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Click Renew</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click the "Renew" button next to the book you want to extend.</p>
+            </div>
+            
+            <div class="info-box">
+                <p>Note: You cannot renew a book if someone else has reserved it, or if you've exceeded the maximum renewal limit.</p>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 5: FINES ==================== -->
+    <div class="page">
+        <div class="section">
+            <h2 class="section-title">Fines and Fees</h2>
+            
+            <p>To ensure everyone can access materials, we have a fine system for late returns.</p>
+            
+            <h3 class="subsection-title">Fine Rates</h3>
+            <table>
+                <tr><th>Item Type</th><th>Fine Per Day</th></tr>
+                <tr><td>Regular Books</td><td>5.00 Birr per day</td></tr>
+                <tr><td>Reference Books</td><td>10.00 Birr per day</td></tr>
+                <tr><td>Media (CDs, DVDs)</td><td>5.00 Birr per day</td></tr>
+            </table>
+            
+            <h3 class="subsection-title">Paying Fines</h3>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Check Your Balance</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Log in and go to "My Account" to see any outstanding fines.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Visit the Library</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Pay your fines at the circulation desk (cash or mobile money).</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Get Receipt</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Keep your payment receipt for your records.</p>
+            </div>
+            
+            <div class="tip-box">
+                <p class="tip-title">Avoiding Fines</p>
+                <p>
+                    <ul style="margin: 0.1cm 0 0 0.3cm;">
+                        <li>Return books on time</li>
+                        <li>Set reminders a few days before due dates</li>
+                        <li>Renew online if you need more time</li>
+                        <li>Check your email for due date reminders</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Lost or Damaged Books</h2>
+            
+            <p>If you lose or damage a book, please notify the library immediately. You'll need to:</p>
+            <ul>
+                <li>Pay the current market price for replacement</li>
+                <li>Pay any accumulated overdue fines</li>
+                <li>Complete a lost item declaration form</li>
+            </ul>
+            
+            <div class="info-box">
+                <p>Members with unpaid fines or lost items may have borrowing privileges suspended until the issue is resolved.</p>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 6: STUDY ROOMS ==================== -->
+    <div class="page" id="rooms">
+        <div class="section">
+            <h2 class="section-title">Study Room Reservations</h2>
+            
+            <p>Our library offers study rooms for individual and group study. Here's how to reserve one:</p>
+            
+            <h3 class="subsection-title">Making a Reservation</h3>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Go to Study Rooms</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click on "Study Rooms" in the main menu.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Choose a Room</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Select from available rooms based on your needs (individual or group).</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Select Date & Time</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Choose your preferred date and time slot.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">4</span> Submit Request</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Fill in your details and submit the reservation form.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">5</span> Wait for Approval</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">You'll receive confirmation once your reservation is approved.</p>
+            </div>
+            
+            <h3 class="subsection-title">Room Types</h3>
+            <table>
+                <tr><th>Room Type</th><th>Capacity</th><th>Best For</th></tr>
+                <tr><td>Individual Study Room</td><td>1-2 people</td><td>Quiet reading, research</td></tr>
+                <tr><td>Group Study Room</td><td>4-8 people</td><td>Group projects, study groups</td></tr>
+                <tr><td>Multimedia Room</td><td>Up to 10</td><td>Presentations, media viewing</td></tr>
+            </table>
+            
+            <div class="tip-box">
+                <p class="tip-title">Cancellation Policy</p>
+                <p>Please cancel your reservation at least 1 hour in advance if you can't make it. Repeated no-shows may result in booking restrictions.</p>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 7: EVENTS ==================== -->
+    <div class="page" id="events">
+        <div class="section">
+            <h2 class="section-title">Library Events</h2>
+            
+            <p>Our library hosts various events including workshops, book clubs, and educational programs. Here's how to participate:</p>
+            
+            <h3 class="subsection-title">Registering for Events</h3>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> View Upcoming Events</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Go to the "Events" section on our website or check the notice board.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Choose an Event</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click on an event to see details including date, time, location, and capacity.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Register Online</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click "Register" and fill in your name and contact information.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">4</span> Get Confirmation</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">You'll receive a confirmation message. Keep it for reference.</p>
+            </div>
+            
+            <h3 class="subsection-title">Types of Events</h3>
+            <ul>
+                <li><strong>Book Readings:</strong> Author readings and discussions</li>
+                <li><strong>Workshops:</strong> Research skills, academic writing</li>
+                <li><strong>Story Time:</strong> Weekly sessions for children</li>
+                <li><strong>Book Club:</strong> Monthly discussions on selected books</li>
+                <li><strong>Training:</strong> Digital literacy and computer skills</li>
+            </ul>
+            
+            <div class="tip-box">
+                <p class="tip-title">Arrive On Time</p>
+                <p>Please arrive at least 10 minutes before the event starts. Late arrivals may lose their spot if the event is full.</p>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 8: DIGITAL COLLECTIONS ==================== -->
+    <div class="page" id="digital">
+        <div class="section">
+            <h2 class="section-title">Digital Collections</h2>
+            
+            <p>Access our digital library from anywhere! We offer a growing collection of e-books, theses, journals, and more.</p>
+            
+            <h3 class="subsection-title">Accessing Digital Collections</h3>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Go to Digital Collections</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click on "Digital Collections" in the main menu.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Browse Categories</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Choose from categories like Theses, Journals, E-Books, or Policies.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Download or View</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click on a document to view details or download it.</p>
+            </div>
+            
+            <h3 class="subsection-title">Document Categories</h3>
+            <table>
+                <tr><th>Category</th><th>Contents</th></tr>
+                <tr><td>Theses</td><td>Student research papers and dissertations</td></tr>
+                <tr><td>Journals</td><td>Academic journal articles</td></tr>
+                <tr><td>E-Books</td><td>Digital versions of books</td></tr>
+                <tr><td>Policies</td><td>Library policies and guidelines</td></tr>
+                <tr><td>Forms</td><td>Downloadable library forms</td></tr>
+                <tr><td>Archives</td><td>Historical documents and records</td></tr>
+            </table>
+            
+            <div class="info-box">
+                <p>Some documents may have access restrictions. You may need to be logged in to download certain materials.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">My Downloads</h2>
+            
+            <p>Track your downloaded documents in "My Downloads" section:</p>
+            <ul>
+                <li>View history of documents you've accessed</li>
+                <li>Re-download previously accessed materials</li>
+                <li>Track when you downloaded each document</li>
+            </ul>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 9: E-RESOURCES ==================== -->
+    <div class="page">
+        <div class="section">
+            <h2 class="section-title">E-Resources & Databases</h2>
+            
+            <p>Access external academic resources through our E-Resources portal:</p>
+            
+            <h3 class="subsection-title">Available Resources</h3>
+            
+            <table>
+                <tr><th>Resource</th><th>Description</th><th>Access</th></tr>
+                <tr><td>JSTOR</td><td>Academic journals, books, primary sources</td><td>Subscription</td></tr>
+                <tr><td>Google Scholar</td><td>Free academic search engine</td><td>Open</td></tr>
+                <tr><td>PubMed</td><td>Medical and life sciences literature</td><td>Open</td></tr>
+                <tr><td>Project Gutenberg</td><td>60,000+ free e-books</td><td>Open</td></tr>
+                <tr><td>DOAJ</td><td>Directory of Open Access Journals</td><td>Open</td></tr>
+                <tr><td>arXiv</td><td>Open access research preprints</td><td>Open</td></tr>
+            </table>
+            
+            <h3 class="subsection-title">How to Access</h3>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Go to E-Resources</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click on "E-Resources" in the main menu.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Select Resource</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Choose the database or resource you want to use.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Start Research</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">You'll be redirected to the external site. Some resources may require library network access or subscription.</p>
+            </div>
+            
+            <div class="tip-box">
+                <p class="tip-title">JSTOR Access</p>
+                <p>JSTOR requires either a library network connection or a valid subscription. Contact the library if you need access assistance.</p>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 10: MY ACCOUNT ==================== -->
+    <div class="page" id="account">
+        <div class="section">
+            <h2 class="section-title">My Account</h2>
+            
+            <p>Manage your library account from the "My Account" section after logging in.</p>
+            
+            <h3 class="subsection-title">Viewing Account Information</h3>
+            <ul>
+                <li>Your profile details (name, email, card number)</li>
+                <li>Membership status and expiration date</li>
+                <li>Contact information</li>
+            </ul>
+            
+            <h3 class="subsection-title">My Loans</h3>
+            <p>View all your current borrowings including:</p>
+            <ul>
+                <li>Books currently borrowed</li>
+                <li>Due dates for each item</li>
+                <li>Renewal options</li>
+                <li>Loan history</li>
+            </ul>
+            
+            <h3 class="subsection-title">My Fines</h3>
+            <p>Check your fine balance and payment history:</p>
+            <ul>
+                <li>Outstanding fines</li>
+                <li>Payment history</li>
+                <li>Fine descriptions</li>
+            </ul>
+            
+            <h3 class="subsection-title">My Reservations</h3>
+            <p>View and manage your study room bookings:</p>
+            <ul>
+                <li>Upcoming reservations</li>
+                <li>Past reservations</li>
+                <li>Cancel reservations if needed</li>
+            </ul>
+            
+            <h3 class="subsection-title">Updating Profile</h3>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Go to Settings</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click on "Settings" or "Profile" in your account menu.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Edit Information</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Update your name, phone number, or password.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Save Changes</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click "Save" to update your profile.</p>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 11: NEWSLETTER & HELP ==================== -->
+    <div class="page">
+        <div class="section">
+            <h2 class="section-title">Newsletter Subscription</h2>
+            
+            <p>Stay updated with library news, new arrivals, and upcoming events by subscribing to our newsletter.</p>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">1</span> Scroll to Footer</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Scroll to the bottom of any page.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">2</span> Enter Email</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Find the newsletter signup form and enter your email.</p>
+            </div>
+            
+            <div class="step-box">
+                <p class="step-title"><span class="step-number">3</span> Subscribe</p>
+                <p style="text-indent: 0; margin: 0.1cm 0;">Click "Subscribe" to join our mailing list.</p>
+            </div>
+            
+            <div class="info-box">
+                <p>You can unsubscribe at any time by clicking the unsubscribe link in any newsletter email.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Getting Help</h2>
+            
+            <h3 class="subsection-title">Contact Us</h3>
+            <table>
+                <tr><th>Method</th><th>Details</th></tr>
+                <tr><td>In Person</td><td>Visit the circulation desk during opening hours</td></tr>
+                <tr><td>Email</td><td>admin@ostsc.org.et</td></tr>
+                <tr><td>Phone</td><td>+251 22 123 4567</td></tr>
+                <tr><td>Location</td><td>Adama, Oromia Region, Ethiopia</td></tr>
+            </table>
+            
+            <h3 class="subsection-title">Opening Hours</h3>
+            <table>
+                <tr><th>Day</th><th>Hours</th></tr>
+                <tr><td>Monday - Friday</td><td>8:00 AM - 8:00 PM</td></tr>
+                <tr><td>Saturday</td><td>9:00 AM - 6:00 PM</td></tr>
+                <tr><td>Sunday</td><td>Closed</td></tr>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Library Rules Reminder</h2>
+            
+            <ul>
+                <li>Treat library materials with care</li>
+                <li>Return books on time to avoid fines</li>
+                <li>Keep noise levels low in study areas</li>
+                <li>No food or drinks near books and computers</li>
+                <li>Report lost or damaged items immediately</li>
+                <li>Respect other library users</li>
+                <li>Do not write in or mark books</li>
+            </ul>
+        </div>
+        
+        <div class="page-footer">
+            <span>Oromia Science Cafe Library | User Manual v1.0</span>
+            <span class="footer-badge">USER GUIDE</span>
+        </div>
+    </div>
+    
+    <!-- ==================== PAGE 12: QUICK REFERENCE ==================== -->
+    <div class="page" style="page-break-after: auto;">
+        <div class="section">
+            <h2 class="section-title">Quick Reference Guide</h2>
+            
+            <h3 class="subsection-title">Common Tasks</h3>
+            <table>
+                <tr><th style="width: 40%;">Task</th><th>How To Do It</th></tr>
+                <tr><td>Search for a book</td><td>Use the search bar on the Catalog page</td></tr>
+                <tr><td>Borrow a book</td><td>Visit the library with your card</td></tr>
+                <tr><td>Renew a book</td><td>Log in → My Account → My Loans → Renew</td></tr>
+                <tr><td>Reserve a study room</td><td>Go to Study Rooms → Select → Book</td></tr>
+                <tr><td>Register for an event</td><td>Go to Events → Select → Register</td></tr>
+                <tr><td>Download a document</td><td>Digital Collections → Browse → Download</td></tr>
+                <tr><td>Check fines</td><td>Log in → My Account → My Fines</td></tr>
+                <tr><td>Update profile</td><td>Log in → My Account → Settings</td></tr>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h3 class="subsection-title">Important Contacts</h3>
+            <table>
+                <tr><th style="width: 40%;">Purpose</th><th>Contact</th></tr>
+                <tr><td>General Inquiries</td><td>admin@ostsc.org.et</td></tr>
+                <tr><td>Technical Support</td><td>admin@ostsc.org.et</td></tr>
+                <tr><td>Library Phone</td><td>+251 22 123 4567</td></tr>
+                <tr><td>Address</td><td>Adama, Oromia Region, Ethiopia</td></tr>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h3 class="subsection-title">Login Credentials</h3>
+            <div class="info-box">
+                <p><strong>Website:</strong> http://localhost/ostsc/</p>
+                <p><strong>Admin Login:</strong> derefilansi@gmail.com / SDN@IoT2923</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="tip-box" style="text-align: center;">
+                <p class="tip-title" style="text-align: center;">Thank You for Using Oromia Science Cafe Library!</p>
+                <p>We're here to support your learning and research journey. Don't hesitate to ask our staff for help.</p>
+            </div>
+        </div>
+        
+        <div class="page-footer" style="margin-top: auto;">
+            <span><strong>Oromia Science Cafe Library</strong> | Technology Capacity Building Program</span>
+            <span class="footer-badge">USER MANUAL</span>
+        </div>
+    </div>
+</body>
+</html>

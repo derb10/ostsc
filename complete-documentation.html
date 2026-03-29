@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSTSC Library - Complete Documentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #991b1b;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        @media print {
+            body { background: white; }
+            .no-print { display: none !important; }
+            .page-break { page-break-before: always; }
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        @media print {
+            .container { max-width: 100%; padding: 0; }
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .no-print {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .no-print h2 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .doc-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .doc-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+        
+        .doc-card .icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .doc-card h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .doc-card p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .doc-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        
+        @media print {
+            .section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                margin-bottom: 20px;
+                padding: 20px;
+            }
+        }
+        
+        .section h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h3 {
+            color: var(--dark);
+            margin: 25px 0 15px 0;
+        }
+        
+        .section h4 {
+            color: var(--dark);
+            margin: 20px 0 10px 0;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+        }
+        
+        .section ul, .section ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .section li {
+            margin-bottom: 8px;
+        }
+        
+        .feature-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        
+        @media print {
+            .feature-table { font-size: 8pt; }
+        }
+        
+        .feature-table th, .feature-table td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        
+        .feature-table th {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .feature-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .check, .cross {
+            font-weight: bold;
+        }
+        
+        .check { color: #10b981; }
+        .cross { color: #ef4444; }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            margin: 20px 0;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .badge.success { background: #10b981; }
+        .badge.warning { background: #f59e0b; }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media print {
+            footer { display: none; }
+        }
+        
+        .toc {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .toc h3 {
+            margin-top: 0 !important;
+        }
+        
+        .toc ol {
+            margin-left: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .stat-card .label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1><i class="fas fa-book-reader"></i> OSTSC Library</h1>
+        <p>Complete System Documentation</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">March 2026 | Version 1.0</p>
+    </div>
+</header>
+
+<div class="container">
+    
+    <!-- Download Section -->
+    <div class="no-print">
+        <h2><i class="fas fa-download"></i> Download Documentation</h2>
+        <p style="margin-bottom: 15px;">Click the button below to download all documentation as PDF:</p>
+        <button onclick="window.print()" style="background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 8px; font-size: 1rem; cursor: pointer; margin-right: 10px;">
+            <i class="fas fa-print"></i> Print / Save as PDF
+        </button>
+        <a href="docs.zip" style="background: #10b981; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; display: inline-block;">
+            <i class="fas fa-file-archive"></i> Download Source Files
+        </a>
+    </div>
+    
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="number">1,401</div>
+            <div class="label">Books</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">54</div>
+            <div class="label">Tables</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">14</div>
+            <div class="label">New Features</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">100%</div>
+            <div class="label">Ready</div>
+        </div>
+    </div>
+    
+    <!-- Table of Contents -->
+    <div class="section">
+        <h2><i class="fas fa-list"></i> Table of Contents</h2>
+        <div class="toc">
+            <ol>
+                <li><a href="#overview">1. System Overview</a></li>
+                <li><a href="#features">2. Features Implemented</a></li>
+                <li><a href="#comparison">3. Comparison with Enterprise Systems</a></li>
+                <li><a href="#api">4. API Documentation</a></li>
+                <li><a href="#deployment">5. Deployment Guide</a></li>
+                <li><a href="#training">6. Training Guide</a></li>
+                <li><a href="#troubleshooting">7. Troubleshooting</a></li>
+            </ol>
+        </div>
+    </div>
+    
+    <!-- 1. System Overview -->
+    <div class="section" id="overview">
+        <h2><i class="fas fa-info-circle"></i> 1. System Overview</h2>
+        
+        <h3>What is OSTSC Library?</h3>
+        <p>OSTSC (Oromia Science Cafe Library) is a comprehensive digital library management system built with PHP, MySQL, and modern web technologies. It provides a full-featured OPAC (Online Public Access Catalog) with advanced search capabilities, circulation management, and member engagement features.</p>
+        
+        <h3>Technology Stack</h3>
+        <table class="feature-table">
+            <tr><th>Component</th><th>Technology</th></tr>
+            <tr><td>Frontend</td><td>HTML5, CSS3, JavaScript, PWA</td></tr>
+            <tr><td>Backend</td><td>PHP 8.0+</td></tr>
+            <tr><td>Database</td><td>MySQL 5.7+ / MariaDB 10.3+</td></tr>
+            <tr><td>Web Server</td><td>Apache / Nginx</td></tr>
+            <tr><td>API</td><td>REST API v2</td></tr>
+        </table>
+        
+        <h3>System Requirements</h3>
+        <table class="feature-table">
+            <tr><th>Requirement</th><th>Minimum</th><th>Recommended</th></tr>
+            <tr><td>PHP Version</td><td>7.4</td><td>8.0+</td></tr>
+            <tr><td>MySQL Version</td><td>5.7</td><td>10.3+</td></tr>
+            <tr><td>RAM</td><td>512 MB</td><td>2 GB</td></tr>
+            <tr><td>Disk Space</td><td>500 MB</td><td>2 GB</td></tr>
+        </table>
+    </div>
+    
+    <!-- 2. Features Implemented -->
+    <div class="section" id="features">
+        <h2><i class="fas fa-star"></i> 2. Features Implemented</h2>
+        
+        <h3>Tier 1 - Quick Wins (Completed)</h3>
+        <table class="feature-table">
+            <tr><th>Feature</th><th>Status</th><th>Description</th></tr>
+            <tr><td>ISBN Auto-Fill</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Google Books & OpenLibrary integration</td></tr>
+            <tr><td>Cover Images</td><td class="check"><i class="fas fa-check"></i> Done</td><td>OpenLibrary covers for all books</td></tr>
+            <tr><td>Did You Mean</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Levenshtein fuzzy search</td></tr>
+            <tr><td>Book Reviews</td><td class="check"><i class="fas fa-check"></i> Done</td><td>1-5 star ratings & written reviews</td></tr>
+            <tr><td>Reading History</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Full borrowing history tracking</td></tr>
+            <tr><td>A-Z Browse</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Browse by title, author, subject</td></tr>
+            <tr><td>Related Books</td><td class="check"><i class="fas fa-check"></i> Done</td><td>AI-powered recommendations</td></tr>
+        </table>
+        
+        <h3>Tier 2 - Medium Effort (Completed)</h3>
+        <table class="feature-table">
+            <tr><th>Feature</th><th>Status</th><th>Description</th></tr>
+            <tr><td>Batch CSV Import</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Import multiple books at once</td></tr>
+            <tr><td>REST API v2</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Full CRUD API for mobile app</td></tr>
+            <tr><td>Reading Challenges</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Set and track reading goals</td></tr>
+            <tr><td>Badges System</td><td class="check"><i class="fas fa-check"></i> Done</td><td>10 achievement badges</td></tr>
+        </table>
+        
+        <h3>Tier 3 - Advanced (Completed)</h3>
+        <table class="feature-table">
+            <tr><th>Feature</th><th>Status</th><th>Description</th></tr>
+            <tr><td>AI Recommendations</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Collaborative filtering engine</td></tr>
+            <tr><td>Virtual Librarian</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Rule-based chatbot</td></tr>
+            <tr><td>JWT Authentication</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Secure token-based auth</td></tr>
+            <tr><td>Predictive Analytics</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Circulation forecasting</td></tr>
+            <tr><td>MARC Export</td><td class="check"><i class="fas fa-check"></i> Done</td><td>MARC21 standard export</td></tr>
+            <tr><td>QR Code Labels</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Printable QR code labels</td></tr>
+            <tr><td>Email Verification</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Secure member verification</td></tr>
+            <tr><td>Docker Support</td><td class="check"><i class="fas fa-check"></i> Done</td><td>Containerized deployment</td></tr>
+        </table>
+    </div>
+    
+    <!-- 3. Comparison -->
+    <div class="section page-break" id="comparison">
+        <h2><i class="fas fa-balance-scale"></i> 3. Comparison with Enterprise Systems</h2>
+        
+        <div class="highlight">
+            <strong>OSTSC scores 61% overall</strong> - competitive with open-source leaders and matching enterprise systems in key areas.
+        </div>
+        
+        <h3>Overall Comparison</h3>
+        <table class="feature-table">
+            <tr><th>System</th><th>Score</th><th>Type</th></tr>
+            <tr><td>Alma (Ex Libris)</td><td>95%</td><td>Enterprise SaaS</td></tr>
+            <tr><td>Sierra / FOLIO</td><td>94%</td><td>Enterprise</td></tr>
+            <tr><td>Koha</td><td>72%</td><td>Open Source</td></tr>
+            <tr><td><strong>OSTSC</strong></td><td><strong>61%</strong></td><td><strong>Custom</strong></td></tr>
+        </table>
+        
+        <h3>Category Scores</h3>
+        <table class="feature-table">
+            <tr><th>Category</th><th>OSTSC</th><th>Alma</th><th>Koha</th></tr>
+            <tr><td>User Engagement</td><td class="check">100%</td><td>100%</td><td>86%</td></tr>
+            <tr><td>OPAC Features</td><td class="check">92%</td><td>100%</td><td>100%</td></tr>
+            <tr><td>Analytics</td><td class="check">83%</td><td>100%</td><td>67%</td></tr>
+            <tr><td>Circulation</td><td>75%</td><td>100%</td><td>100%</td></tr>
+            <tr><td>Cataloging</td><td>50%</td><td>100%</td><td>100%</td></tr>
+            <tr><td>API & Integration</td><td>33%</td><td>100%</td><td>67%</td></tr>
+            <tr><td>Digital Library</td><td>33%</td><td>83%</td><td>33%</td></tr>
+            <tr><td>Infrastructure</td><td>20%</td><td>80%</td><td>20%</td></tr>
+        </table>
+        
+        <h3>Competitive Advantages</h3>
+        <ul>
+            <li><strong>Best Reading Challenges</strong> - Only OSTSC and Alma offer comprehensive reading challenges</li>
+            <li><strong>Best Badges System</strong> - Gamification exceeds other systems</li>
+            <li><strong>Virtual Librarian</strong> - Unique to OSTSC</li>
+            <li><strong>Predictive Analytics</strong> - AI-powered forecasting included</li>
+        </ul>
+    </div>
+    
+    <!-- 4. API Documentation -->
+    <div class="section page-break" id="api">
+        <h2><i class="fas fa-code"></i> 4. API Documentation</h2>
+        
+        <h3>Base URL</h3>
+        <div class="code-block">http://localhost/ostsc/api/v2.php</div>
+        
+        <h3>Authentication</h3>
+        <p>Use JWT tokens for authenticated requests:</p>
+        <div class="code-block">POST /api/v2.php/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}</div>
+        
+        <h3>Public Endpoints</h3>
+        <table class="feature-table">
+            <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+            <tr><td>GET</td><td>/books</td><td>List all books</td></tr>
+            <tr><td>GET</td><td>/books/{id}</td><td>Single book</td></tr>
+            <tr><td>GET</td><td>/search?q=</td><td>Search books</td></tr>
+            <tr><td>GET</td><td>/categories</td><td>List categories</td></tr>
+            <tr><td>GET</td><td>/stats</td><td>Library statistics</td></tr>
+            <tr><td>GET</td><td>/popular</td><td>Popular books</td></tr>
+            <tr><td>GET</td><td>/browse</td><td>A-Z browse</td></tr>
+            <tr><td>GET</td><td>/new-arrivals</td><td>New arrivals</td></tr>
+        </table>
+        
+        <h3>Authenticated Endpoints</h3>
+        <table class="feature-table">
+            <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+            <tr><td>POST</td><td>/auth/login</td><td>Login</td></tr>
+            <tr><td>POST</td><td>/auth/refresh</td><td>Refresh token</td></tr>
+            <tr><td>GET</td><td>/recommended</td><td>AI recommendations</td></tr>
+            <tr><td>GET</td><td>/recommendations-for-book/{id}</td><td>Similar books</td></tr>
+        </table>
+        
+        <h3>External APIs</h3>
+        <table class="feature-table">
+            <tr><th>Service</th><th>Endpoint</th><th>Purpose</th></tr>
+            <tr><td>Chatbot</td><td>/api/chatbot.php</td><td>Virtual librarian</td></tr>
+            <tr><td>Analytics</td><td>/api/analytics.php</td><td>Reports & forecasting</td></tr>
+            <tr><td>Reviews</td><td>/api/reviews.php</td><td>Book reviews CRUD</td></tr>
+            <tr><td>Cover</td><td>/api/cover.php</td><td>Cover image proxy</td></tr>
+            <tr><td>ISBN Lookup</td><td>/api/isbn-lookup.php</td><td>Book metadata</td></tr>
+        </table>
+    </div>
+    
+    <!-- 5. Deployment -->
+    <div class="section page-break" id="deployment">
+        <h2><i class="fas fa-rocket"></i> 5. Deployment Guide</h2>
+        
+        <h3>Option 1: XAMPP (Development)</h3>
+        <ol>
+            <li>Copy files to <code>C:\xampp\htdocs\ostsc</code></li>
+            <li>Import database: <code>database.sql</code></li>
+            <li>Run migrations: <code>migrations/run_migration.php</code></li>
+            <li>Access at: <code>http://localhost/ostsc/</code></li>
+        </ol>
+        
+        <h3>Option 2: Docker (Production)</h3>
+        <div class="code-block">cd /path/to/ostsc
+cp .env.example .env
+docker-compose up -d</div>
+        
+        <h3>Option 3: Manual Server</h3>
+        <ol>
+            <li>Upload files to web directory</li>
+            <li>Create MySQL database</li>
+            <li>Import schema and migrations</li>
+            <li>Configure <code>config/config.php</code></li>
+            <li>Set up cron jobs</li>
+        </ol>
+        
+        <h3>Required Files</h3>
+        <ul>
+            <li><code>database.sql</code> - Database schema</li>
+            <li><code>migrations/run_migration.php</code> - Tier 1 enhancements</li>
+            <li><code>migrations/run_jwt_migration.php</code> - JWT tables</li>
+        </ul>
+        
+        <h3>Environment Variables</h3>
+        <table class="feature-table">
+            <tr><th>Variable</th><th>Description</th></tr>
+            <tr><td>DB_HOST</td><td>Database host</td></tr>
+            <tr><td>DB_NAME</td><td>Database name</td></tr>
+            <tr><td>DB_USER</td><td>Database user</td></tr>
+            <tr><td>DB_PASS</td><td>Database password</td></tr>
+            <tr><td>JWT_SECRET</td><td>JWT signing key</td></tr>
+            <tr><td>SITE_URL</td><td>Site URL</td></tr>
+        </table>
+    </div>
+    
+    <!-- 6. Training -->
+    <div class="section page-break" id="training">
+        <h2><i class="fas fa-graduation-cap"></i> 6. Training Guide</h2>
+        
+        <h3>Training Schedule (5 Days)</h3>
+        
+        <h4>Day 1: Basic Operations</h4>
+        <ul>
+            <li>Log in and navigate system</li>
+            <li>Search catalog</li>
+            <li>View book details</li>
+            <li>Place reservation</li>
+        </ul>
+        
+        <h4>Day 2: Circulation</h4>
+        <ul>
+            <li>Check out book</li>
+            <li>Check in book</li>
+            <li>Process renewal</li>
+            <li>Handle overdue</li>
+        </ul>
+        
+        <h4>Day 3: Cataloging</h4>
+        <ul>
+            <li>Add new book (ISBN lookup)</li>
+            <li>Edit book record</li>
+            <li>Batch import</li>
+            <li>Generate labels</li>
+        </ul>
+        
+        <h4>Day 4: Member Services</h4>
+        <ul>
+            <li>Approve registration</li>
+            <li>Manage member account</li>
+            <li>Handle complaints</li>
+            <li>Send notifications</li>
+        </ul>
+        
+        <h4>Day 5: Administration</h4>
+        <ul>
+            <li>Configure settings</li>
+            <li>Generate reports</li>
+            <li>Create backup</li>
+            <li>Review audit log</li>
+        </ul>
+        
+        <h3>Quick Reference</h3>
+        <table class="feature-table">
+            <tr><th>Task</th><th>URL</th></tr>
+            <tr><td>Public Catalog</td><td>/ostsc/opac.php</td></tr>
+            <tr><td>Admin Panel</td><td>/ostsc/admin/</td></tr>
+            <tr><td>Import Books</td><td>/ostsc/admin/import-books.php</td></tr>
+            <tr><td>Export Catalog</td><td>/ostsc/admin/export-catalog.php</td></tr>
+            <tr><td>QR Labels</td><td>/ostsc/admin/qr-labels.php</td></tr>
+            <tr><td>Virtual Librarian</td><td>/ostsc/librarian-chat.php</td></tr>
+        </table>
+    </div>
+    
+    <!-- 7. Troubleshooting -->
+    <div class="section" id="troubleshooting">
+        <h2><i class="fas fa-wrench"></i> 7. Troubleshooting</h2>
+        
+        <h3>Common Issues</h3>
+        <table class="feature-table">
+            <tr><th>Issue</th><th>Solution</th></tr>
+            <tr><td>Database error</td><td>Check credentials in config/config.php</td></tr>
+            <tr><td>API timeout</td><td>Check internet connection, clear cache</td></tr>
+            <tr><td>Can't login</td><td>Reset password or contact admin</td></tr>
+            <tr><td>Cover images not loading</td><td>Check OpenLibrary API is accessible</td></tr>
+            <tr><td>JWT errors</td><td>Set JWT_SECRET in config</td></tr>
+        </table>
+        
+        <h3>System Health Check</h3>
+        <p>Run the system test at: <code>/ostsc/admin/system-test.php</code></p>
+        
+        <h3>Support Contact</h3>
+        <ul>
+            <li><strong>Email:</strong> info@ostsc.org</li>
+            <li><strong>Documentation:</strong> See docs.zip for all guides</li>
+        </ul>
+    </div>
+    
+</div>
+
+<footer>
+    <p><strong>OSTSC Library Management System</strong></p>
+    <p>Version 1.0 | March 2026</p>
+    <p style="margin-top: 10px;">
+        <a href="TRAINING.md">Training Guide</a> | 
+        <a href="MEMBER-GUIDE.md">Member Guide</a> | 
+        <a href="ADMIN-GUIDE.md">Admin Guide</a> | 
+        <a href="DEPLOYMENT.md">Deployment Guide</a>
+    </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSTSC Library - Deployment Guide</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 30px; background: #1a1a2e; color: white; }
+        .container { background: white; color: #333; padding: 40px; border-radius: 10px; }
+        h1 { color: #c41e3a; border-bottom: 3px solid #c41e3a; padding-bottom: 15px; }
+        h2 { color: #1a1a2e; border-left: 4px solid #c41e3a; padding-left: 15px; margin-top: 30px; }
+        h3 { color: #c41e3a; margin-top: 20px; }
+        .step { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #28a745; }
+        .warning { background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 4px solid #ffc107; margin: 15px 0; }
+        code { background: #e9ecef; padding: 3px 8px; border-radius: 4px; font-family: monospace; color: #c41e3a; }
+        pre { background: #1a1a2e; color: #98f5e1; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 15px 0; }
+        .btn { display: inline-block; background: #c41e3a; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; margin: 10px 5px; }
+        .btn:hover { background: #a01830; }
+        .checklist { background: #e8f5e9; padding: 20px; border-radius: 8px; }
+        .checklist li { margin: 10px 0; }
+        .credentials { background: #fff3cd; padding: 20px; border-radius: 8px; margin: 20px 0; border: 2px solid #ffc107; }
+        .credentials h3 { margin-top: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 OSTSC Library Deployment Guide</h1>
+        <p style="font-size: 18px; color: #666;">Follow these steps to deploy your library system online</p>
+        
+        <h2>📋 Prerequisites</h2>
+        <p>Before starting, you need a free hosting account with PHP and MySQL support:</p>
+        <ul>
+            <li><strong>InfinityFree</strong> (Recommended) - <a href="https://www.infinityfree.com" target="_blank">Sign up free →</a></li>
+            <li>000WebHost - <a href="https://www.000webhost.com" target="_blank">Sign up free →</a></li>
+        </ul>
+        
+        <h2>Step 1: Sign Up & Create Hosting</h2>
+        <div class="step">
+            <h3>For InfinityFree:</h3>
+            <ol>
+                <li>Go to <a href="https://www.infinityfree.com" target="_blank">infinityfree.com</a></li>
+                <li>Click <strong>"Sign Up"</strong> and create account</li>
+                <li>Verify your email</li>
+                <li>Click <strong>"Create Account"</strong></li>
+                <li>Choose subdomain: e.g., <code>oromialibrary.epizy.com</code></li>
+                <li>Set password for FTP access</li>
+            </ol>
+        </div>
+        
+        <h2>Step 2: Create MySQL Database</h2>
+        <div class="step">
+            <ol>
+                <li>Go to <strong>"Control Panel"</strong> → <strong>"Databases"</strong></li>
+                <li>Click <strong>"Create MySQL Database"</strong></li>
+                <li><strong>IMPORTANT:</strong> Write down these details:
+                    <ul>
+                        <li>MySQL Hostname (e.g., <code>sql123.epizy.com</code>)</li>
+                        <li>Database Name (e.g., <code>epiz_12345678_ostsc</code>)</li>
+                        <li>Username (e.g., <code>epiz_12345678</code>)</li>
+                        <li>Password</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <h2>Step 3: Upload Files</h2>
+        <div class="step">
+            <p><strong>Option A: Using FileZilla (Recommended)</strong></p>
+            <ol>
+                <li>Download <a href="https://filezilla-project.org/download.php" target="_blank">FileZilla →</a></li>
+                <li>Open FileZilla</li>
+                <li>Enter host details from InfinityFree:
+                    <pre>Host: ftpupload.net
+Username: Your FTP username
+Password: Your FTP password
+Port: 21</pre>
+                </li>
+                <li>Navigate to <code>htdocs</code> folder (right side)</li>
+                <li>Upload ALL files from the <code>ostsc</code> folder</li>
+            </ol>
+            
+            <p style="margin-top: 20px;"><strong>Option B: Using Online File Manager</strong></p>
+            <ol>
+                <li>In InfinityFree panel, click <strong>"Control Panel"</strong></li>
+                <li>Click <strong>"Online File Manager"</strong></li>
+                <li>Navigate to <code>htdocs</code></li>
+                <li>Click <strong>"Upload"</strong> and select files</li>
+            </ol>
+        </div>
+        
+        <h2>Step 4: Import Database</h2>
+        <div class="step">
+            <ol>
+                <li>In InfinityFree panel, click <strong>"Control Panel"</strong> → <strong>"Databases"</strong></li>
+                <li>Click <strong>"phpMyAdmin"</strong></li>
+                <li>Select your database from left panel</li>
+                <li>Click <strong>"Import"</strong> tab</li>
+                <li>Click <strong>"Choose File"</strong> and select <code>database.sql</code></li>
+                <li>Scroll down and click <strong>"Go"</strong></li>
+                <li>Wait for success message</li>
+            </ol>
+        </div>
+        
+        <h2>Step 5: Configure Connection</h2>
+        <div class="step">
+            <ol>
+                <li>Open FileZilla or Online File Manager</li>
+                <li>Navigate to <code>ostsc/config/</code></li>
+                <li>Download <code>config.php</code></li>
+                <li>Edit with your hosting details:</li>
+            </ol>
+            <pre>&lt;?php
+define('SITE_NAME', 'Oromia Science Cafe Library');
+define('SITE_URL', 'https://YOUR_SUBDOMAIN.epizy.com/ostsc');
+define('ADMIN_EMAIL', 'admin@ostsc.org.et');
+
+define('DB_HOST', 'YOUR_MYSQL_HOST');      // e.g., sql123.epizy.com
+define('DB_NAME', 'YOUR_DATABASE_NAME');   // e.g., epiz_12345678_ostsc
+define('DB_USER', 'YOUR_MYSQL_USER');      // e.g., epiz_12345678
+define('DB_PASS', 'YOUR_PASSWORD');
+
+date_default_timezone_set('Africa/Addis_Ababa');
+?&gt;</pre>
+            <p>Upload the edited <code>config.php</code> back to the server.</p>
+        </div>
+        
+        <h2>Step 6: Test Installation</h2>
+        <div class="step">
+            <ol>
+                <li>Visit: <code>https://YOUR_SUBDOMAIN.epizy.com/ostsc/install.php</code></li>
+                <li>You should see "Database connection successful!"</li>
+                <li>Click the links to verify the site works</li>
+                <li><strong>Delete install.php</strong> after testing for security!</li>
+            </ol>
+        </div>
+        
+        <h2>Step 7: Login</h2>
+        <div class="credentials">
+            <h3>🔐 Admin Login Credentials</h3>
+            <p><strong>URL:</strong> <code>https://YOUR_SUBDOMAIN.epizy.com/ostsc/login.php</code></p>
+            <p><strong>Email:</strong> <code>derefilansi@gmail.com</code></p>
+            <p><strong>Password:</strong> <code>SDN@IoT2923</code></p>
+        </div>
+        
+        <div class="warning">
+            <h3>⚠️ Important Security Steps</h3>
+            <ol>
+                <li>Delete <code>install.php</code> after testing</li>
+                <li>Delete <code>database.sql</code> from server</li>
+                <li>Change the admin password after first login</li>
+            </ol>
+        </div>
+        
+        <div class="checklist">
+            <h2>✅ Deployment Checklist</h2>
+            <ul>
+                <li>☐ Hosting account created</li>
+                <li>☐ MySQL database created</li>
+                <li>☐ Files uploaded to server</li>
+                <li>☐ Database imported</li>
+                <li>☐ config.php updated with credentials</li>
+                <li>☐ Installation tested</li>
+                <li>☐ Login verified</li>
+                <li>☐ Security cleanup done</li>
+            </ul>
+        </div>
+        
+        <h2>🎉 Your Library is Live!</h2>
+        <p style="font-size: 18px;">Congratulations! Your Oromia Science Cafe Library is now online.</p>
+        <p>Share the link with users: <code id="site-url">https://YOUR_SUBDOMAIN.epizy.com/ostsc/</code></p>
+        
+        <a href="index.php" class="btn">🌐 Visit Website</a>
+        <a href="admin/dashboard.php" class="btn">⚙️ Admin Panel</a>
+        
+        <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+        <p style="color: #666; font-size: 14px;">
+            <strong>Documentation:</strong> USER_MANUAL.html, TECHNICAL_MANUAL.html, SYSTEM_REPORT_OSTSC_Library.html<br>
+            <strong>Support:</strong> admin@ostsc.org.et
+        </p>
+    </div>
+</body>
+</html>
